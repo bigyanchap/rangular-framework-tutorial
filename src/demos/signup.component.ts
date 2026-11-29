@@ -11,6 +11,9 @@ import { SnackBar } from '@angular/material/snack-bar';
 @Component({
   selector: 'app-signup-demo',
   templateUrl: './signup.component.html',
+  styles: [`
+    .field-error { color: #b3261e; margin-top: -12px; }
+  `],
 })
 export class SignupDemoComponent {
   name = '';

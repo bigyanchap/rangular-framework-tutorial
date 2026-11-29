@@ -9,6 +9,9 @@ import { FormControl, FormGroup, Validators } from '@angular/forms';
 @Component({
   selector: 'app-form-group-demo',
   templateUrl: './form-group.component.html',
+  styles: [`
+    .field-error { color: #b3261e; margin-top: -12px; }
+  `],
 })
 export class FormGroupDemoComponent {
   profileForm = new FormGroup({

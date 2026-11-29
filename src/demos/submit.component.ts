@@ -9,6 +9,9 @@ import { Component } from '@angular/core';
 @Component({
   selector: 'app-submit-demo',
   templateUrl: './submit.component.html',
+  styles: [`
+    .field-error { color: #b3261e; margin-top: -12px; }
+  `],
 })
 export class SubmitDemoComponent {
   name = '';

@@ -367,7 +367,7 @@ export class LessonService extends ReactiveService {
       minutes: '5 min',
       intro: 'Wrap the fields in a <form> and give it a (submit) handler. A <button type="submit"> inside the form calls that handler; a button with its own (click) keeps its click instead, which is how a Clear button lives inside a form safely. Before the handler runs, the submit attempt marks every ngModel field touched, so error lines appear for fields the learner skipped. One honest limit: there is no NgForm object and no form.valid to read in the class. Gate the submit button with the refs, and read the values from your fields in the handler.',
       code: '<form (submit)="save()">',
-      implementation: '// submit.component.ts\nimport { Component } from \'@angular/core\';\n\n@Component({\n  selector: \'app-submit-demo\',\n  templateUrl: \'./submit.component.html\',\n})\nexport class SubmitDemoComponent {\n  name = \'\';\n  email = \'\';\n  savedLine = \'\';\n\n  save() {\n    this.savedLine = this.name + \' (\' + this.email + \')\';\n  }\n\n  clear() {\n    this.name = \'\';\n    this.email = \'\';\n    this.savedLine = \'\';\n  }\n}\n\n// submit.component.html\n<form (submit)="save()">\n  <input\n    label="Name"\n    placeholder="Your name"\n    [(ngModel)]="name"\n    #nameField="ngModel"\n    required\n    minlength="3"\n  >\n  <p *ngIf="nameField.invalid && nameField.touched" >Name is required and needs at least 3 characters.</p>\n  <input\n    label="Email"\n    type="email"\n    placeholder="you@example.com"\n    [(ngModel)]="email"\n    #emailField="ngModel"\n    required\n    email\n  >\n  <p *ngIf="emailField.invalid && emailField.touched">Enter a valid email address.</p>\n  <button type="submit" [disabled]="nameField.invalid || emailField.invalid">\n    Save\n  </button>\n  <button (click)="clear()">\n    Clear\n  </button>\n</form>\n<p *ngIf="savedLine">Saved: {{ savedLine }}</p>',
+      implementation: '// submit.component.ts\nimport { Component } from \'@angular/core\';\n\n@Component({\n  selector: \'app-submit-demo\',\n  templateUrl: \'./submit.component.html\',\n  styles: [`\n    .field-error { color: #b3261e; margin-top: -12px; }\n  `],\n})\nexport class SubmitDemoComponent {\n  name = \'\';\n  email = \'\';\n  savedLine = \'\';\n\n  save() {\n    this.savedLine = this.name + \' (\' + this.email + \')\';\n  }\n\n  clear() {\n    this.name = \'\';\n    this.email = \'\';\n    this.savedLine = \'\';\n  }\n}\n\n// submit.component.html\n<form (submit)="save()">\n  <input\n    label="Name"\n    placeholder="Your name"\n    [(ngModel)]="name"\n    #nameField="ngModel"\n    required\n    minlength="3"\n  >\n  <p class="field-error" *ngIf="nameField.invalid && nameField.touched" >Name is required and needs at least 3 characters.</p>\n  <input\n    label="Email"\n    type="email"\n    placeholder="you@example.com"\n    [(ngModel)]="email"\n    #emailField="ngModel"\n    required\n    email\n  >\n  <p class="field-error" *ngIf="emailField.invalid && emailField.touched">Enter a valid email address.</p>\n  <button type="submit" [disabled]="nameField.invalid || emailField.invalid">\n    Save\n  </button>\n  <button (click)="clear()">\n    Clear\n  </button>\n</form>\n<p *ngIf="savedLine">Saved: {{ savedLine }}</p>',
       tip: 'Disable the submit button until the form can pass, using the refs: [disabled]="nameField.invalid || emailField.invalid". A button that cannot be tapped teaches more than an error after the tap.',
     },
     {
@@ -387,7 +387,7 @@ export class LessonService extends ReactiveService {
       minutes: '5 min',
       intro: "A FormGroup is a named set of controls. The form element binds the group with [formGroup], and each input names its control with the formControlName attribute, written plainly, never as a binding. A name the group does not hold is a compile error that lists the real controls, so a typo fails at build time, not on the phone. The group value is the plain object of its control values, and profileForm.get('email') reads one control inside template expressions. The demo prints the group value live as you type.",
       code: '<input label="Email" formControlName="email">',
-      implementation: '// form-group.component.ts\nimport { Component } from \'@angular/core\';\nimport { FormControl, FormGroup, Validators } from \'@angular/forms\';\n\n@Component({\n  selector: \'app-form-group-demo\',\n  templateUrl: \'./form-group.component.html\',\n})\nexport class FormGroupDemoComponent {\n  profileForm = new FormGroup({\n    name: new FormControl(\'\', Validators.required),\n    email: new FormControl(\'\', [Validators.required, Validators.email]),\n    city: new FormControl(\'\'),\n  });\n  summary = \'\';\n\n  save() {\n    this.summary = JSON.stringify(this.profileForm.value);\n  }\n}\n\n// form-group.component.html\n<form [formGroup]="profileForm" (submit)="save()">\n  <input label="Name" placeholder="Your name" formControlName="name">\n  <p *ngIf="profileForm.get(\'name\').invalid && profileForm.get(\'name\').touched" >Name is required.</p>\n  <input label="Email" placeholder="you@example.com" formControlName="email">\n  <p *ngIf="profileForm.get(\'email\').invalid && profileForm.get(\'email\').touched" >Enter a valid email address.</p>\n  <input label="City" placeholder="Optional" formControlName="city">\n  <p>Group value: {{ profileForm.value | json }}</p>\n  <button type="submit" [disabled]="profileForm.invalid">\n    Save profile\n  </button>\n</form>\n<p *ngIf="summary">Saved: {{ summary }}</p>',
+      implementation: '// form-group.component.ts\nimport { Component } from \'@angular/core\';\nimport { FormControl, FormGroup, Validators } from \'@angular/forms\';\n\n@Component({\n  selector: \'app-form-group-demo\',\n  templateUrl: \'./form-group.component.html\',\n  styles: [`\n    .field-error { color: #b3261e; margin-top: -12px; }\n  `],\n})\nexport class FormGroupDemoComponent {\n  profileForm = new FormGroup({\n    name: new FormControl(\'\', Validators.required),\n    email: new FormControl(\'\', [Validators.required, Validators.email]),\n    city: new FormControl(\'\'),\n  });\n  summary = \'\';\n\n  save() {\n    this.summary = JSON.stringify(this.profileForm.value);\n  }\n}\n\n// form-group.component.html\n<form [formGroup]="profileForm" (submit)="save()">\n  <input label="Name" placeholder="Your name" formControlName="name">\n  <p class="field-error" *ngIf="profileForm.get(\'name\').invalid && profileForm.get(\'name\').touched" >Name is required.</p>\n  <input label="Email" placeholder="you@example.com" formControlName="email">\n  <p class="field-error" *ngIf="profileForm.get(\'email\').invalid && profileForm.get(\'email\').touched" >Enter a valid email address.</p>\n  <input label="City" placeholder="Optional" formControlName="city">\n  <p>Group value: {{ profileForm.value | json }}</p>\n  <button type="submit" [disabled]="profileForm.invalid">\n    Save profile\n  </button>\n</form>\n<p *ngIf="summary">Saved: {{ summary }}</p>',
       tip: 'Keep control names short and identical to the data they hold: name, email, city. The group value then reads like the record it will become, and save handlers stay one line long.',
     },
     {
@@ -447,7 +447,7 @@ export class LessonService extends ReactiveService {
       minutes: '6 min',
       intro: 'This is the template driven capstone: the sign up form the forms lessons have been walking toward. The fields are template driven, with validators and refs. Error lines wait for touched. A terms checkbox rides the change contract from the lesson before, not ngModel. The submit button stays disabled until every ref is valid and the terms are accepted, and saving answers with a SnackBar, the way lesson 45 taught. Nothing here is new: that is the point. A real form is these small pieces, each doing one job.',
       code: '<button type="submit" [disabled]="nameField.invalid || !terms">Create account</button>',
-      implementation: '// signup.component.ts\nimport { Component } from \'@angular/core\';\nimport { SnackBar } from \'@angular/material/snack-bar\';\n\n@Component({\n  selector: \'app-signup-demo\',\n  templateUrl: \'./signup.component.html\',\n})\nexport class SignupDemoComponent {\n  name = \'\';\n  email = \'\';\n  password = \'\';\n  terms = false;\n  submitted = false;\n\n  constructor(private snack: SnackBar) {}\n\n  onTerms(value: boolean) {\n    this.terms = value;\n  }\n\n  save() {\n    this.submitted = true;\n    this.snack.open(\'Account created\');\n  }\n}\n\n// signup.component.html\n<form (submit)="save()">\n  <input\n    label="Full name"\n    placeholder="e.g. Maya Sharma"\n    [(ngModel)]="name"\n    #nameField="ngModel"\n    required\n    minlength="3"\n  >\n  <p *ngIf="nameField.invalid && nameField.touched">Name is required and needs at least 3 characters.</p>\n  <input\n    label="Email"\n    type="email"\n    placeholder="you@example.com"\n    [(ngModel)]="email"\n    #emailField="ngModel"\n    required\n    email\n  >\n  <p *ngIf="emailField.invalid && emailField.touched">Enter a valid email address.</p>\n  <input\n    label="Password"\n    type="password"\n    placeholder="At least 6 characters"\n    [(ngModel)]="password"\n    #passwordField="ngModel"\n    required\n    minlength="6"\n  >\n  <p *ngIf="passwordField.invalid && passwordField.touched">Password is required and needs at least 6 characters.</p>\n  <checkbox [checked]="terms" (change)="onTerms($event)">\n    I accept the terms\n  </checkbox>\n  <button\n    type="submit"\n    [disabled]="nameField.invalid || emailField.invalid || passwordField.invalid || !terms"\n  >\n    Create account\n  </button>\n</form>\n<p *ngIf="submitted">Welcome aboard, {{ name }}. Your account was created.</p>',
+      implementation: '// signup.component.ts\nimport { Component } from \'@angular/core\';\nimport { SnackBar } from \'@angular/material/snack-bar\';\n\n@Component({\n  selector: \'app-signup-demo\',\n  templateUrl: \'./signup.component.html\',\n  styles: [`\n    .field-error { color: #b3261e; margin-top: -12px; }\n  `],\n})\nexport class SignupDemoComponent {\n  name = \'\';\n  email = \'\';\n  password = \'\';\n  terms = false;\n  submitted = false;\n\n  constructor(private snack: SnackBar) {}\n\n  onTerms(value: boolean) {\n    this.terms = value;\n  }\n\n  save() {\n    this.submitted = true;\n    this.snack.open(\'Account created\');\n  }\n}\n\n// signup.component.html\n<form (submit)="save()">\n  <input\n    label="Full name"\n    placeholder="e.g. Maya Sharma"\n    [(ngModel)]="name"\n    #nameField="ngModel"\n    required\n    minlength="3"\n  >\n  <p class="field-error" *ngIf="nameField.invalid && nameField.touched">Name is required and needs at least 3 characters.</p>\n  <input\n    label="Email"\n    type="email"\n    placeholder="you@example.com"\n    [(ngModel)]="email"\n    #emailField="ngModel"\n    required\n    email\n  >\n  <p class="field-error" *ngIf="emailField.invalid && emailField.touched">Enter a valid email address.</p>\n  <input\n    label="Password"\n    type="password"\n    placeholder="At least 6 characters"\n    [(ngModel)]="password"\n    #passwordField="ngModel"\n    required\n    minlength="6"\n  >\n  <p class="field-error" *ngIf="passwordField.invalid && passwordField.touched">Password is required and needs at least 6 characters.</p>\n  <checkbox [checked]="terms" (change)="onTerms($event)">\n    I accept the terms\n  </checkbox>\n  <button\n    type="submit"\n    [disabled]="nameField.invalid || emailField.invalid || passwordField.invalid || !terms"\n  >\n    Create account\n  </button>\n</form>\n<p *ngIf="submitted">Welcome aboard, {{ name }}. Your account was created.</p>',
       tip: 'Build every form in this order: fields, rules, error lines gated on touched, a gated submit, and feedback after the save. When a form feels broken, it is almost always one of the five done out of order.',
     },
     {
@@ -467,7 +467,7 @@ export class LessonService extends ReactiveService {
       minutes: '4 min',
       intro: 'Time mode shows hour, minute, and AM/PM wheels, the iOS form: hours run 1 to 12, and the AM/PM wheel does the rest. Datetime is the default mode, and it never mixes date and time in one panel: it opens the date modal first, year, month, and day wheels, with a Next button, then the time modal, with Back and Done. The date wheels are the Apple Calendar form: three separate wheels, each under its own precise control, one notch per flick, in large type. Years run 150 each way from the current year, over one fixed list that never moves under the scroll. minuteInterval snaps the minutes: 5 gives the quarter hour steps most schedules want, and a value between steps opens on the nearest one. Both modes emit the same local ISO string shape, YYYY-MM-DDTHH:mm:00. Every picker opens centred in a modal; there is no other container. Rolling any wheel ticks a small haptic for each row that passes the centre, the iOS wheel feel. The demo walks the three in order: the time picker, a date picker that picks a date and nothing else, then datetime in the modal.',
       code: '<datetime-picker [value]="whenModal" (change)="onWhenModal($event)">',
-      implementation: '// time-picker.component.ts\nimport { Component } from \'@angular/core\';\n\n@Component({\n  selector: \'app-time-picker-demo\',\n  templateUrl: \'./time-picker.component.html\',\n})\nexport class TimePickerDemoComponent {\n  at = \'2026-11-13T09:00:00\';\n  day = \'2026-11-13T09:00:00\';\n  whenModal = \'2026-11-13T09:00:00\';\n\n  onAt(value: string) {\n    this.at = value;\n  }\n\n  onDay(value: string) {\n    this.day = value;\n  }\n\n  onWhenModal(value: string) {\n    this.whenModal = value;\n  }\n}\n\n// time-picker.component.html\n<datetime-picker\n  label="Reminder time"\n  mode="time"\n  minuteInterval="5"\n  [value]="at"\n  (change)="onAt($event)"\n></datetime-picker>\n<p>Time value (ISO): {{ at }}</p>\n<datetime-picker label="Date" mode="date" [value]="day" (change)="onDay($event)"></datetime-picker>\n<p>Date value (ISO): {{ day }}</p>\n<datetime-picker\n  label="Date and time (modal)"\n  [value]="whenModal"\n  (change)="onWhenModal($event)"\n></datetime-picker>\n<p>Modal datetime value (ISO): {{ whenModal }}</p>',
+      implementation: '// time-picker.component.ts\nimport { Component } from \'@angular/core\';\n\n@Component({\n  selector: \'app-time-picker-demo\',\n  templateUrl: \'./time-picker.component.html\',\n})\nexport class TimePickerDemoComponent {\n  at = \'\';\n\n  ngOnInit() {\n    this.at = this.todayAtNine();\n  }\n\n  todayAtNine() {\n    const days = Math.floor(Date.now() / 86400000);\n    const z = days + 719468;\n    const era = Math.floor(z / 146097);\n    const doe = z - era * 146097;\n    const yoe = Math.floor((doe - Math.floor(doe / 1460) + Math.floor(doe / 36524) - Math.floor(doe / 146096)) / 365);\n    const doy = doe - (365 * yoe + Math.floor(yoe / 4) - Math.floor(yoe / 100));\n    const mp = Math.floor((5 * doy + 2) / 153);\n    const d = doy - Math.floor((153 * mp + 2) / 5) + 1;\n    const m = mp < 10 ? mp + 3 : mp - 9;\n    const y = yoe + era * 400 + (m <= 2 ? 1 : 0);\n    const mm = m < 10 ? \'0\' + m : \'\' + m;\n    const dd = d < 10 ? \'0\' + d : \'\' + d;\n    return y + \'-\' + mm + \'-\' + dd + \'T09:00:00\';\n  }\n  day = \'2026-11-13T09:00:00\';\n  whenModal = \'2026-11-13T09:00:00\';\n\n  onAt(value: string) {\n    this.at = value;\n  }\n\n  onDay(value: string) {\n    this.day = value;\n  }\n\n  onWhenModal(value: string) {\n    this.whenModal = value;\n  }\n}\n\n// time-picker.component.html\n<datetime-picker\n  label="Reminder time"\n  mode="time"\n  minuteInterval="5"\n  [value]="at"\n  (change)="onAt($event)"\n></datetime-picker>\n<p>Time value (ISO): {{ at }}</p>\n<datetime-picker label="Date" mode="date" [value]="day" (change)="onDay($event)"></datetime-picker>\n<p>Date value (ISO): {{ day }}</p>\n<datetime-picker\n  label="Date and time (modal)"\n  [value]="whenModal"\n  (change)="onWhenModal($event)"\n></datetime-picker>\n<p>Modal datetime value (ISO): {{ whenModal }}</p>',
       tip: 'Use minuteInterval="5" unless the exact minute matters. A wheel of sixty minutes is slow to spin; a wheel of twelve steps respects the learner time, and schedules rarely need more.',
     },
     {
@@ -4327,11 +4327,11 @@ export function SubmitDemo() {
         <RgSection>
           <RgInput label="Name" placeholder="Your name" value={name} onChangeText={($event) => { setName($event); setNameFieldDirty(true); }} onBlur={() => setNameFieldTouched(true)} />
           {!!((nameFieldModel.invalid && nameFieldModel.touched)) && (
-            <RgText variant="bodyLarge">Name is required and needs at least 3 characters.</RgText>
+            <RgText variant="bodyLarge" style={styles.submitDemoFieldError}>Name is required and needs at least 3 characters.</RgText>
           )}
           <RgInput keyboardType="email-address" label="Email" placeholder="you@example.com" value={email} onChangeText={($event) => { setEmail($event); setEmailFieldDirty(true); }} onBlur={() => setEmailFieldTouched(true)} />
           {!!((emailFieldModel.invalid && emailFieldModel.touched)) && (
-            <RgText variant="bodyLarge">Enter a valid email address.</RgText>
+            <RgText variant="bodyLarge" style={styles.submitDemoFieldError}>Enter a valid email address.</RgText>
           )}
           <RgButton disabled={(nameFieldModel.invalid || emailFieldModel.invalid)} onPress={() => { setNameFieldTouched(true); setEmailFieldTouched(true); save(); }}>Save</RgButton>
           <RgButton onPress={() => clear()}>Clear</RgButton>
@@ -4421,11 +4421,11 @@ export function FormGroupDemo() {
         <RgSection>
           <RgInput label="Name" placeholder="Your name" value={profileFormRef.current.get('name').value} onChangeText={($event) => profileFormRef.current.get('name').setValue($event)} onBlur={() => { profileFormRef.current.get('name').markAsTouched(); setFormVersion((v) => v + 1); }} />
           {!!((profileFormRef.current.get('name').invalid && profileFormRef.current.get('name').touched)) && (
-            <RgText variant="bodyLarge">Name is required.</RgText>
+            <RgText variant="bodyLarge" style={styles.formGroupDemoFieldError}>Name is required.</RgText>
           )}
           <RgInput label="Email" placeholder="you@example.com" value={profileFormRef.current.get('email').value} onChangeText={($event) => profileFormRef.current.get('email').setValue($event)} onBlur={() => { profileFormRef.current.get('email').markAsTouched(); setFormVersion((v) => v + 1); }} />
           {!!((profileFormRef.current.get('email').invalid && profileFormRef.current.get('email').touched)) && (
-            <RgText variant="bodyLarge">Enter a valid email address.</RgText>
+            <RgText variant="bodyLarge" style={styles.formGroupDemoFieldError}>Enter a valid email address.</RgText>
           )}
           <RgInput label="City" placeholder="Optional" value={profileFormRef.current.get('city').value} onChangeText={($event) => profileFormRef.current.get('city').setValue($event)} onBlur={() => { profileFormRef.current.get('city').markAsTouched(); setFormVersion((v) => v + 1); }} />
           <RgText variant="bodyLarge">Group value: {pipe('json', profileFormRef.current.value)}</RgText>
@@ -4691,9 +4691,27 @@ export function TimePickerDemo() {
   const [, __sigBump] = useReducer((n: number) => n + 1, 0);
   const __sigTracker = useRef(new SignalRenderTracker(__sigBump));
   useEffect(() => () => { __sigTracker.current.dispose(); }, []);
-  const [at, setAt] = useState('2026-11-13T09:00:00');
+  const [at, setAt] = useState('');
   const [day, setDay] = useState('2026-11-13T09:00:00');
   const [whenModal, setWhenModal] = useState('2026-11-13T09:00:00');
+  const ngOnInit = () => {
+    setAt(todayAtNine());
+  };
+  const todayAtNine = () => {
+    const days = Math.floor(Date.now() / 86400000);
+    const z = days + 719468;
+    const era = Math.floor(z / 146097);
+    const doe = z - era * 146097;
+    const yoe = Math.floor((doe - Math.floor(doe / 1460) + Math.floor(doe / 36524) - Math.floor(doe / 146096)) / 365);
+    const doy = doe - (365 * yoe + Math.floor(yoe / 4) - Math.floor(yoe / 100));
+    const mp = Math.floor((5 * doy + 2) / 153);
+    const d = doy - Math.floor((153 * mp + 2) / 5) + 1;
+    const m = (mp < 10 ? mp + 3 : mp - 9);
+    const y = yoe + era * 400 + ((m <= 2 ? 1 : 0));
+    const mm = (m < 10 ? '0' + m : '' + m);
+    const dd = (d < 10 ? '0' + d : '' + d);
+    return y + '-' + mm + '-' + dd + 'T09:00:00';
+  };
   const onAt = (value: string) => {
     setAt(value);
   };
@@ -4703,6 +4721,9 @@ export function TimePickerDemo() {
   const onWhenModal = (value: string) => {
     setWhenModal(value);
   };
+  useEffect(() => {
+    ngOnInit();
+  }, []);
   __sigTracker.current.begin();
   try {
     return (
@@ -5096,15 +5117,15 @@ export function SignupDemo() {
         <RgSection>
           <RgInput label="Full name" placeholder="e.g. Maya Sharma" value={name} onChangeText={($event) => { setName($event); setNameFieldDirty(true); }} onBlur={() => setNameFieldTouched(true)} />
           {!!((nameFieldModel.invalid && nameFieldModel.touched)) && (
-            <RgText variant="bodyLarge">Name is required and needs at least 3 characters.</RgText>
+            <RgText variant="bodyLarge" style={styles.signupDemoFieldError}>Name is required and needs at least 3 characters.</RgText>
           )}
           <RgInput keyboardType="email-address" label="Email" placeholder="you@example.com" value={email} onChangeText={($event) => { setEmail($event); setEmailFieldDirty(true); }} onBlur={() => setEmailFieldTouched(true)} />
           {!!((emailFieldModel.invalid && emailFieldModel.touched)) && (
-            <RgText variant="bodyLarge">Enter a valid email address.</RgText>
+            <RgText variant="bodyLarge" style={styles.signupDemoFieldError}>Enter a valid email address.</RgText>
           )}
           <RgInput secure label="Password" placeholder="At least 6 characters" value={password} onChangeText={($event) => { setPassword($event); setPasswordFieldDirty(true); }} onBlur={() => setPasswordFieldTouched(true)} />
           {!!((passwordFieldModel.invalid && passwordFieldModel.touched)) && (
-            <RgText variant="bodyLarge">Password is required and needs at least 6 characters.</RgText>
+            <RgText variant="bodyLarge" style={styles.signupDemoFieldError}>Password is required and needs at least 6 characters.</RgText>
           )}
           <RgCheckbox checked={terms} onChange={($event) => onTerms($event)}>I accept the terms</RgCheckbox>
           <RgButton disabled={(((nameFieldModel.invalid || emailFieldModel.invalid) || passwordFieldModel.invalid) || !terms)} onPress={() => { setNameFieldTouched(true); setEmailFieldTouched(true); setPasswordFieldTouched(true); save(); }}>Create account</RgButton>
@@ -8926,6 +8947,8 @@ const styles = StyleSheet.create({
   iconsDemoIconLine: {"flexDirection":"row","alignItems":"center","gap":12,"padding":8},
   layoutDemoPill: {"backgroundColor":"#c2e7ff","color":"#001d35","borderRadius":9999,"paddingTop":4,"paddingBottom":4,"paddingLeft":12,"paddingRight":12,"fontSize":12,"fontWeight":700},
   errorDisplayDemoReady: {"color":"#137333","fontWeight":700},
+  submitDemoFieldError: {"color":"#b3261e","marginTop":-12},
+  formGroupDemoFieldError: {"color":"#b3261e","marginTop":-12},
   formBuilderDemoFieldError: {"color":"#b3261e","marginTop":-12},
   formArrayDemoMemberRow: {"flexDirection":"row","gap":8},
   formArrayDemoMemberField: {"flex":1},
@@ -8942,6 +8965,7 @@ const styles = StyleSheet.create({
   autocompleteDemoChipOn: {"backgroundColor":"#0b57d0","borderColor":"#0b57d0"},
   autocompleteDemoChipText: {"fontSize":14,"color":"#3c4043"},
   autocompleteDemoChipTextOn: {"color":"#ffffff","fontWeight":600},
+  signupDemoFieldError: {"color":"#b3261e","marginTop":-12},
   shelfInspectorPanel: {"borderWidth":1,"borderColor":"#a06a35","borderRadius":12,"padding":12,"backgroundColor":"#fdf6ec"},
   shelfInspectorBtnrow: {"flexDirection":"row","gap":8},
   deviceKeyBase: {"backgroundColor":"#a06a35","borderRadius":12,"paddingBottom":4,"width":84},
