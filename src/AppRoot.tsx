@@ -1242,6 +1242,13 @@ export class BookmarksService extends ReactiveService {
       this.save();
     }
   }
+  markUnread(id: number) {
+    if (this.isDone(id)) {
+      this.completions = this.completions.filter((c) => c.id !== id);
+      this.__notify();
+      this.save();
+    }
+  }
   resetChecks() {
     this.completions = [];
     this.__notify();
@@ -1939,6 +1946,9 @@ export function Home() {
   const [query, setQuery] = useState('');
   const [searching, setSearching] = useState(false);
   const [resetOpen, setResetOpen] = useState(false);
+  const [sheetOpen, setSheetOpen] = useState(false);
+  const [sheetId, setSheetId] = useState(0);
+  const [sheetTitle, setSheetTitle] = useState('');
   const [results, setResults] = useState([]);
   const [lastLesson, setLastLesson] = useState(null);
   const [starterLessons, setStarterLessons] = useState([]);
@@ -2027,6 +2037,21 @@ export function Home() {
     setResetOpen(false);
     refreshProgress();
   };
+  const pressLesson = (l: Lesson) => {
+    if (bookmarks.isDone(l.id)) {
+      setSheetId(l.id);
+      setSheetTitle(l.title);
+      setSheetOpen(true);
+    }
+  };
+  const closeSheet = () => {
+    setSheetOpen(false);
+  };
+  const markUnread = () => {
+    bookmarks.markUnread(sheetId);
+    setSheetOpen(false);
+    refreshProgress();
+  };
   const pickTab = (i: number) => {
     if (i === 1) {
       router.navigate(['/saved']);
@@ -2070,7 +2095,7 @@ export function Home() {
               <RgSection label="Search results" plain meta={(results.length + ' found')}>
                 <RgList>
                   {results.map((l, index) => (
-                    <RgRow key={l?.id ?? index} avatar avatarTone={tileTone(l)} avatarText={tileText(l)} title={l.title} subtitle={l.subtitle} time={l.minutes} actionIcon={(isSaved(l.id) ? 'bookmark' : 'bookmark-outline')} onAction={() => toggleBookmark(l.id)} onPress={() => __router.navigate(['/lesson', l.id])} />
+                    <RgRow key={l?.id ?? index} avatar avatarTone={tileTone(l)} avatarText={tileText(l)} title={l.title} subtitle={l.subtitle} time={l.minutes} actionIcon={(isSaved(l.id) ? 'bookmark' : 'bookmark-outline')} onAction={() => toggleBookmark(l.id)} onLongPress={() => pressLesson(l)} onPress={() => __router.navigate(['/lesson', l.id])} />
                   ))}
                 </RgList>
                 {!!((query && (results.length === 0))) && (
@@ -2084,42 +2109,42 @@ export function Home() {
               <RgSection label="Getting started" plain meta={starterMeta}>
                 <RgList>
                   {starterLessons.map((l, index) => (
-                    <RgRow key={l?.id ?? index} avatar avatarTone={tileTone(l)} avatarText={tileText(l)} title={l.title} subtitle={l.subtitle} time={l.minutes} actionIcon={(isSaved(l.id) ? 'bookmark' : 'bookmark-outline')} onAction={() => toggleBookmark(l.id)} onPress={() => __router.navigate(['/lesson', l.id])} />
+                    <RgRow key={l?.id ?? index} avatar avatarTone={tileTone(l)} avatarText={tileText(l)} title={l.title} subtitle={l.subtitle} time={l.minutes} actionIcon={(isSaved(l.id) ? 'bookmark' : 'bookmark-outline')} onAction={() => toggleBookmark(l.id)} onLongPress={() => pressLesson(l)} onPress={() => __router.navigate(['/lesson', l.id])} />
                   ))}
                 </RgList>
               </RgSection>
               <RgSection label="Components and templates" plain meta={batchMeta}>
                 <RgList>
                   {batchLessons.map((l, index) => (
-                    <RgRow key={l?.id ?? index} avatar avatarTone={tileTone(l)} avatarText={tileText(l)} title={l.title} subtitle={l.subtitle} time={l.minutes} actionIcon={(isSaved(l.id) ? 'bookmark' : 'bookmark-outline')} onAction={() => toggleBookmark(l.id)} onPress={() => __router.navigate(['/lesson', l.id])} />
+                    <RgRow key={l?.id ?? index} avatar avatarTone={tileTone(l)} avatarText={tileText(l)} title={l.title} subtitle={l.subtitle} time={l.minutes} actionIcon={(isSaved(l.id) ? 'bookmark' : 'bookmark-outline')} onAction={() => toggleBookmark(l.id)} onLongPress={() => pressLesson(l)} onPress={() => __router.navigate(['/lesson', l.id])} />
                   ))}
                 </RgList>
               </RgSection>
               <RgSection label="Forms and interaction" plain meta={formsMeta}>
                 <RgList>
                   {formsLessons.map((l, index) => (
-                    <RgRow key={l?.id ?? index} avatar avatarTone={tileTone(l)} avatarText={tileText(l)} title={l.title} subtitle={l.subtitle} time={l.minutes} actionIcon={(isSaved(l.id) ? 'bookmark' : 'bookmark-outline')} onAction={() => toggleBookmark(l.id)} onPress={() => __router.navigate(['/lesson', l.id])} />
+                    <RgRow key={l?.id ?? index} avatar avatarTone={tileTone(l)} avatarText={tileText(l)} title={l.title} subtitle={l.subtitle} time={l.minutes} actionIcon={(isSaved(l.id) ? 'bookmark' : 'bookmark-outline')} onAction={() => toggleBookmark(l.id)} onLongPress={() => pressLesson(l)} onPress={() => __router.navigate(['/lesson', l.id])} />
                   ))}
                 </RgList>
               </RgSection>
               <RgSection label="Services, routing, and data" plain meta={dataMeta}>
                 <RgList>
                   {dataLessons.map((l, index) => (
-                    <RgRow key={l?.id ?? index} avatar avatarTone={tileTone(l)} avatarText={tileText(l)} title={l.title} subtitle={l.subtitle} time={l.minutes} actionIcon={(isSaved(l.id) ? 'bookmark' : 'bookmark-outline')} onAction={() => toggleBookmark(l.id)} onPress={() => __router.navigate(['/lesson', l.id])} />
+                    <RgRow key={l?.id ?? index} avatar avatarTone={tileTone(l)} avatarText={tileText(l)} title={l.title} subtitle={l.subtitle} time={l.minutes} actionIcon={(isSaved(l.id) ? 'bookmark' : 'bookmark-outline')} onAction={() => toggleBookmark(l.id)} onLongPress={() => pressLesson(l)} onPress={() => __router.navigate(['/lesson', l.id])} />
                   ))}
                 </RgList>
               </RgSection>
               <RgSection label="The Material pieces" plain meta={piecesMeta}>
                 <RgList>
                   {piecesLessons.map((l, index) => (
-                    <RgRow key={l?.id ?? index} avatar avatarTone={tileTone(l)} avatarText={tileText(l)} title={l.title} subtitle={l.subtitle} time={l.minutes} actionIcon={(isSaved(l.id) ? 'bookmark' : 'bookmark-outline')} onAction={() => toggleBookmark(l.id)} onPress={() => __router.navigate(['/lesson', l.id])} />
+                    <RgRow key={l?.id ?? index} avatar avatarTone={tileTone(l)} avatarText={tileText(l)} title={l.title} subtitle={l.subtitle} time={l.minutes} actionIcon={(isSaved(l.id) ? 'bookmark' : 'bookmark-outline')} onAction={() => toggleBookmark(l.id)} onLongPress={() => pressLesson(l)} onPress={() => __router.navigate(['/lesson', l.id])} />
                   ))}
                 </RgList>
               </RgSection>
               <RgSection label="Beyond Angular" plain meta={beyondMeta}>
                 <RgList>
                   {beyondLessons.map((l, index) => (
-                    <RgRow key={l?.id ?? index} avatar avatarTone={tileTone(l)} avatarText={tileText(l)} title={l.title} subtitle={l.subtitle} time={l.minutes} actionIcon={(isSaved(l.id) ? 'bookmark' : 'bookmark-outline')} onAction={() => toggleBookmark(l.id)} onPress={() => __router.navigate(['/lesson', l.id])} />
+                    <RgRow key={l?.id ?? index} avatar avatarTone={tileTone(l)} avatarText={tileText(l)} title={l.title} subtitle={l.subtitle} time={l.minutes} actionIcon={(isSaved(l.id) ? 'bookmark' : 'bookmark-outline')} onAction={() => toggleBookmark(l.id)} onLongPress={() => pressLesson(l)} onPress={() => __router.navigate(['/lesson', l.id])} />
                   ))}
                 </RgList>
               </RgSection>
@@ -2135,6 +2160,17 @@ export function Home() {
             <RgButton color="danger" onPress={() => confirmReset()}>Reset all checks</RgButton>
           </RgActions>
         </RgDialog>
+        <RgSheet open={sheetOpen} onClose={() => closeSheet()}>
+          <RgSection style={styles.homeSheetWrap}>
+            <RgText variant="title">{sheetTitle}</RgText>
+            <RgText variant="bodyLarge">You marked this lesson as read.</RgText>
+            <RgSection onPress={() => markUnread()} style={styles.homeSheetRow}>
+              <RgIcon name="undo" size={20} color="primary" />
+              <RgText variant="bodyLarge" style={styles.homeSheetRowText}>Mark as unread</RgText>
+            </RgSection>
+            <RgButton variant="text" onPress={() => closeSheet()}>Cancel</RgButton>
+          </RgSection>
+        </RgSheet>
       </RgSection>
     );
   } finally {
@@ -2154,6 +2190,9 @@ export function Saved() {
   const __sigTracker = useRef(new SignalRenderTracker(__sigBump));
   useEffect(() => () => { __sigTracker.current.dispose(); }, []);
   const [savedLessons, setSavedLessons] = useState([]);
+  const [sheetOpen, setSheetOpen] = useState(false);
+  const [sheetId, setSheetId] = useState(0);
+  const [sheetTitle, setSheetTitle] = useState('');
   const ngOnInit = () => {
     shell.setPlace('saved');
     refresh();
@@ -2167,6 +2206,20 @@ export function Saved() {
   const toggleBookmark = (id: number) => {
     bookmarks.toggle(id);
     refresh();
+  };
+  const pressLesson = (l: Lesson) => {
+    if (bookmarks.isDone(l.id)) {
+      setSheetId(l.id);
+      setSheetTitle(l.title);
+      setSheetOpen(true);
+    }
+  };
+  const closeSheet = () => {
+    setSheetOpen(false);
+  };
+  const markUnread = () => {
+    bookmarks.markUnread(sheetId);
+    setSheetOpen(false);
   };
   const openNav = () => {
     shell.openDrawer();
@@ -2199,13 +2252,24 @@ export function Saved() {
         {!!((savedLessons.length > 0)) && (
           <RgList>
             {savedLessons.map((l, index) => (
-              <RgRow key={l?.id ?? index} avatarTone="varied" avatar avatarText={l.id} title={l.title} subtitle={l.subtitle} time={l.minutes} actionIcon={(isSaved(l.id) ? 'bookmark' : 'bookmark-outline')} onAction={() => toggleBookmark(l.id)} onPress={() => __router.navigate(['/lesson', l.id])} />
+              <RgRow key={l?.id ?? index} avatarTone="varied" avatar avatarText={l.id} title={l.title} subtitle={l.subtitle} time={l.minutes} actionIcon={(isSaved(l.id) ? 'bookmark' : 'bookmark-outline')} onAction={() => toggleBookmark(l.id)} onLongPress={() => pressLesson(l)} onPress={() => __router.navigate(['/lesson', l.id])} />
             ))}
           </RgList>
         )}
         {!!((savedLessons.length === 0)) && (
           <RgEmptyState icon="bookmark" title="No saved lessons yet" text="Tap the bookmark icon on any lesson and it will wait for you here." />
         )}
+        <RgSheet open={sheetOpen} onClose={() => closeSheet()}>
+          <RgSection style={styles.savedSheetWrap}>
+            <RgText variant="title">{sheetTitle}</RgText>
+            <RgText variant="bodyLarge">You marked this lesson as read.</RgText>
+            <RgSection onPress={() => markUnread()} style={styles.savedSheetRow}>
+              <RgIcon name="undo" size={20} color="primary" />
+              <RgText variant="bodyLarge" style={styles.savedSheetRowText}>Mark as unread</RgText>
+            </RgSection>
+            <RgButton variant="text" onPress={() => closeSheet()}>Cancel</RgButton>
+          </RgSection>
+        </RgSheet>
       </RgSection>
     );
   } finally {
@@ -2225,6 +2289,9 @@ export function History() {
   const __sigTracker = useRef(new SignalRenderTracker(__sigBump));
   useEffect(() => () => { __sigTracker.current.dispose(); }, []);
   const [recentLessons, setRecentLessons] = useState([]);
+  const [sheetOpen, setSheetOpen] = useState(false);
+  const [sheetId, setSheetId] = useState(0);
+  const [sheetTitle, setSheetTitle] = useState('');
   const [doneCount, setDoneCount] = useState(0);
   const [doneMinutes, setDoneMinutes] = useState(0);
   const [percent, setPercent] = useState(0);
@@ -2260,6 +2327,20 @@ export function History() {
     const done = inGroup.filter((l: Lesson) => bookmarks.isDone(l.id)).length;
     return { label, done, total: inGroup.length, pct: (inGroup.length === 0 ? 0 : Math.round((done * 100) / inGroup.length)) };
   };
+  const pressLesson = (l: Lesson) => {
+    if (bookmarks.isDone(l.id)) {
+      setSheetId(l.id);
+      setSheetTitle(l.title);
+      setSheetOpen(true);
+    }
+  };
+  const closeSheet = () => {
+    setSheetOpen(false);
+  };
+  const markUnread = () => {
+    bookmarks.markUnread(sheetId);
+    setSheetOpen(false);
+  };
   const openNav = () => {
     shell.openDrawer();
   };
@@ -2291,7 +2372,7 @@ export function History() {
           {!!((recentLessons.length > 0)) && (
             <RgList>
               {recentLessons.map((l, index) => (
-                <RgRow key={l?.id ?? index} avatarTone="varied" avatar avatarText={l.id} title={l.title} subtitle={l.subtitle} time={l.minutes} onPress={() => __router.navigate(['/lesson', l.id])} />
+                <RgRow key={l?.id ?? index} avatarTone="varied" avatar avatarText={l.id} title={l.title} subtitle={l.subtitle} time={l.minutes} onLongPress={() => pressLesson(l)} onPress={() => __router.navigate(['/lesson', l.id])} />
               ))}
             </RgList>
           )}
@@ -2332,6 +2413,17 @@ export function History() {
             </RgSection>
           ))}
         </RgSection>
+        <RgSheet open={sheetOpen} onClose={() => closeSheet()}>
+          <RgSection style={styles.historySheetWrap}>
+            <RgText variant="title">{sheetTitle}</RgText>
+            <RgText variant="bodyLarge">You marked this lesson as read.</RgText>
+            <RgSection onPress={() => markUnread()} style={styles.historySheetRow}>
+              <RgIcon name="undo" size={20} color="primary" />
+              <RgText variant="bodyLarge" style={styles.historySheetRowText}>Mark as unread</RgText>
+            </RgSection>
+            <RgButton variant="text" onPress={() => closeSheet()}>Cancel</RgButton>
+          </RgSection>
+        </RgSheet>
       </RgSection>
     );
   } finally {
@@ -2371,10 +2463,11 @@ export function Lesson() {
       setBookmarked(bookmarks.isBookmarked(__shadowLessonId));
       setBarTitle('Lesson ' + __shadowLessonId);
       setHasCode(__shadowLesson.code !== '');
-      setDone(bookmarks.isDone(__shadowLessonId));
+      const isDoneNow = bookmarks.isDone(__shadowLessonId);
+      setDone(isDoneNow);
       setProgressPct(Math.round((__shadowLessonId * 100) / lessonService.lessons.length));
       setSectionName(nameFor(__shadowLessonId));
-      setNextLabel(labelFor(__shadowLessonId));
+      setNextLabel(labelFor(__shadowLessonId, isDoneNow));
       setImplBlocks(buildImplBlocks(__shadowLesson.implementation || ''));
     }
   };
@@ -2415,11 +2508,11 @@ export function Lesson() {
   const isLast = (id: number) => {
     return id >= lessonService.lessons.length;
   };
-  const labelFor = (id: number) => {
+  const labelFor = (id: number, isDone: boolean) => {
     if (isLast(id)) {
-      return (done ? 'Done · Back home' : 'Mark done · Finish');
+      return (isDone ? 'Done · Back home' : 'Mark done · Finish');
     }
-    return (done ? 'Done · Next lesson' : 'Mark done · Next lesson');
+    return (isDone ? 'Done · Next lesson' : 'Mark done · Next lesson');
   };
   const prevLesson = () => {
     if (lessonId > 1) {
@@ -2435,6 +2528,11 @@ export function Lesson() {
         router.navigate(['/lesson', lessonId + 1]);
       }
     }
+  };
+  const markUnread = () => {
+    bookmarks.markUnread(lessonId);
+    setDone(false);
+    setNextLabel(labelFor(lessonId, false));
   };
   const goHome = () => {
     router.navigate(['/home']);
@@ -3114,9 +3212,9 @@ export function Lesson() {
             <RgButton onPress={() => markDoneNext()}>{nextLabel}</RgButton>
           </RgActions>
         )}
-        {!!(lesson) && (
-          <RgSection style={styles.lessonBuildLine}>
-            <RgText variant="bodyLarge" style={styles.lessonBuildText}>Every lesson puts one more piece in your hands. Pick a small idea of your own and build it with Rangular: write Angular, ship React Native.</RgText>
+        {!!((lesson && done)) && (
+          <RgSection onPress={() => markUnread()} style={styles.lessonUnreadLine}>
+            <RgText variant="bodyLarge" style={styles.lessonUnreadText}>Mark as unread</RgText>
           </RgSection>
         )}
       </RgSection>
@@ -8923,17 +9021,26 @@ const styles = StyleSheet.create({
   splashEntryStats: {"color":"#5f6368"},
   homePathCard: {"backgroundColor":"#e8f0fe","borderWidth":0,"borderRadius":16,"padding":16},
   homePathContinue: {"color":"#0b57d0","fontWeight":600},
+  homeSheetWrap: {"gap":12,"paddingBottom":24},
+  homeSheetRow: {"flexDirection":"row","alignItems":"center","gap":8,"backgroundColor":"#e8f0fe","borderRadius":12,"padding":12},
+  homeSheetRowText: {"color":"#0b57d0","fontWeight":700},
+  savedSheetWrap: {"gap":12,"paddingBottom":24},
+  savedSheetRow: {"flexDirection":"row","alignItems":"center","gap":8,"backgroundColor":"#e8f0fe","borderRadius":12,"padding":12},
+  savedSheetRowText: {"color":"#0b57d0","fontWeight":700},
   historyPathCard: {"backgroundColor":"#e8f0fe","borderWidth":0,"borderRadius":16,"padding":16},
   historyStatRow: {"flexDirection":"row","gap":12},
   historyStatTile: {"flex":1},
+  historySheetWrap: {"gap":12,"paddingBottom":24},
+  historySheetRow: {"flexDirection":"row","alignItems":"center","gap":8,"backgroundColor":"#e8f0fe","borderRadius":12,"padding":12},
+  historySheetRowText: {"color":"#0b57d0","fontWeight":700},
   lessonEyebrow: {"color":"#5f6368","fontWeight":700},
   lessonTipCard: {"backgroundColor":"#e8f0fe","borderWidth":0},
   lessonDemoCard: {"backgroundColor":"transparent","borderWidth":0,"padding":0},
   lessonDemoBox81: {"backgroundColor":"#f4f9ff","borderWidth":1,"borderColor":"#a8c7fa","padding":16},
   lessonCmdLine: {"backgroundColor":"#e8f0fe","borderRadius":12,"padding":12},
   lessonCmdText: {"color":"#0b57d0","fontWeight":700,"fontSize":16,"letterSpacing":1,"textAlign":"center"},
-  lessonBuildLine: {"marginTop":24,"padding":16},
-  lessonBuildText: {"color":"#5f6368","textAlign":"center"},
+  lessonUnreadLine: {"marginTop":8,"padding":12,"alignItems":"center"},
+  lessonUnreadText: {"color":"#0b57d0","fontWeight":700,"textAlign":"center"},
   classStyleDemoLookSunny: {"color":"#b07d10","fontWeight":700},
   classStyleDemoLookRainy: {"color":"#546e7a"},
   classStyleDemoLookBig: {"fontSize":20,"fontWeight":600},

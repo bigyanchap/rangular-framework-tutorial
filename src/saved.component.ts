@@ -22,9 +22,17 @@ type Lesson = {
 @Component({
   selector: 'app-saved',
   templateUrl: './saved.component.html',
+  styles: [`
+    .sheet-wrap { gap: 12px; padding-bottom: 24px; }
+    .sheet-row { flex-direction: row; align-items: center; gap: 8px; background-color: #e8f0fe; border-radius: 12px; padding: 12px; }
+    .sheet-row-text { color: #0b57d0; font-weight: 700; }
+  `],
 })
 export class SavedComponent {
   savedLessons: Lesson[] = [];
+  sheetOpen = false;
+  sheetId = 0;
+  sheetTitle = '';
 
   constructor(
     private lessons: LessonService,
@@ -49,6 +57,23 @@ export class SavedComponent {
   toggleBookmark(id: number) {
     this.bookmarks.toggle(id);
     this.refresh();
+  }
+
+  pressLesson(l: Lesson) {
+    if (this.bookmarks.isDone(l.id)) {
+      this.sheetId = l.id;
+      this.sheetTitle = l.title;
+      this.sheetOpen = true;
+    }
+  }
+
+  closeSheet() {
+    this.sheetOpen = false;
+  }
+
+  markUnread() {
+    this.bookmarks.markUnread(this.sheetId);
+    this.sheetOpen = false;
   }
 
   openNav() {

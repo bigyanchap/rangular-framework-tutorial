@@ -8,7 +8,7 @@
   </bottom-nav>
   <section label="Recently visited" plain>
     <list *ngIf="recentLessons.length > 0">
-      <row *ngFor="let l of recentLessons" avatar avatarTone="varied" [avatarText]="l.id" [title]="l.title" [subtitle]="l.subtitle" [time]="l.minutes" [routerLink]="['/lesson', l.id]"></row>
+      <row *ngFor="let l of recentLessons" avatar avatarTone="varied" [avatarText]="l.id" [title]="l.title" [subtitle]="l.subtitle" [time]="l.minutes" (longpress)="pressLesson(l)" [routerLink]="['/lesson', l.id]"></row>
     </list>
     <p *ngIf="recentLessons.length === 0">No lessons visited yet. Open any lesson and it will wait for you here.</p>
   </section>
@@ -43,4 +43,15 @@
       <progress-bar [value]="g.pct"></progress-bar>
     </section>
   </section>
+  <sheet [open]="sheetOpen" (close)="closeSheet()">
+    <section class="sheet-wrap">
+      <h3>{{ sheetTitle }}</h3>
+      <p>You marked this lesson as read.</p>
+      <section class="sheet-row" (click)="markUnread()">
+        <icon name="undo" size="20" color="primary"></icon>
+        <p class="sheet-row-text">Mark as unread</p>
+      </section>
+      <button variant="text" (click)="closeSheet()">Cancel</button>
+    </section>
+  </sheet>
 </section>

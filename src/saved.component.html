@@ -8,7 +8,18 @@
   </bottom-nav>
   <p>Lessons you bookmarked, kept on this device.</p>
   <list *ngIf="savedLessons.length > 0">
-    <row *ngFor="let l of savedLessons" avatar avatarTone="varied" [avatarText]="l.id" [title]="l.title" [subtitle]="l.subtitle" [time]="l.minutes" [actionIcon]="isSaved(l.id) ? 'bookmark' : 'bookmark-outline'" (action)="toggleBookmark(l.id)" [routerLink]="['/lesson', l.id]"></row>
+    <row *ngFor="let l of savedLessons" avatar avatarTone="varied" [avatarText]="l.id" [title]="l.title" [subtitle]="l.subtitle" [time]="l.minutes" [actionIcon]="isSaved(l.id) ? 'bookmark' : 'bookmark-outline'" (action)="toggleBookmark(l.id)" (longpress)="pressLesson(l)" [routerLink]="['/lesson', l.id]"></row>
   </list>
   <empty-state *ngIf="savedLessons.length === 0" icon="bookmark" title="No saved lessons yet" text="Tap the bookmark icon on any lesson and it will wait for you here."></empty-state>
+  <sheet [open]="sheetOpen" (close)="closeSheet()">
+    <section class="sheet-wrap">
+      <h3>{{ sheetTitle }}</h3>
+      <p>You marked this lesson as read.</p>
+      <section class="sheet-row" (click)="markUnread()">
+        <icon name="undo" size="20" color="primary"></icon>
+        <p class="sheet-row-text">Mark as unread</p>
+      </section>
+      <button variant="text" (click)="closeSheet()">Cancel</button>
+    </section>
+  </sheet>
 </section>

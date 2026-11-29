@@ -34,12 +34,18 @@ type Lesson = {
   styles: [`
     .path-card { background-color: #e8f0fe; border-width: 0; border-radius: 16px; padding: 16px; }
     .path-continue { color: #0b57d0; font-weight: 600; }
+    .sheet-wrap { gap: 12px; padding-bottom: 24px; }
+    .sheet-row { flex-direction: row; align-items: center; gap: 8px; background-color: #e8f0fe; border-radius: 12px; padding: 12px; }
+    .sheet-row-text { color: #0b57d0; font-weight: 700; }
   `],
 })
 export class HomeComponent {
   query = '';
   searching = false;
   resetOpen = false;
+  sheetOpen = false;
+  sheetId = 0;
+  sheetTitle = '';
   results: Lesson[] = [];
   lastLesson: any = null;
   starterLessons: Lesson[] = [];
@@ -145,6 +151,24 @@ export class HomeComponent {
   confirmReset() {
     this.bookmarks.resetChecks();
     this.resetOpen = false;
+    this.refreshProgress();
+  }
+
+  pressLesson(l: Lesson) {
+    if (this.bookmarks.isDone(l.id)) {
+      this.sheetId = l.id;
+      this.sheetTitle = l.title;
+      this.sheetOpen = true;
+    }
+  }
+
+  closeSheet() {
+    this.sheetOpen = false;
+  }
+
+  markUnread() {
+    this.bookmarks.markUnread(this.sheetId);
+    this.sheetOpen = false;
     this.refreshProgress();
   }
 

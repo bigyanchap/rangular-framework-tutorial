@@ -32,10 +32,16 @@ type Lesson = {
     .path-card { background-color: #e8f0fe; border-width: 0; border-radius: 16px; padding: 16px; }
     .stat-row { flex-direction: row; gap: 12px; }
     .stat-tile { flex: 1; }
+    .sheet-wrap { gap: 12px; padding-bottom: 24px; }
+    .sheet-row { flex-direction: row; align-items: center; gap: 8px; background-color: #e8f0fe; border-radius: 12px; padding: 12px; }
+    .sheet-row-text { color: #0b57d0; font-weight: 700; }
   `],
 })
 export class HistoryComponent {
   recentLessons: Lesson[] = [];
+  sheetOpen = false;
+  sheetId = 0;
+  sheetTitle = '';
   doneCount = 0;
   doneMinutes = 0;
   percent = 0;
@@ -100,6 +106,23 @@ export class HistoryComponent {
       total: inGroup.length,
       pct: inGroup.length === 0 ? 0 : Math.round((done * 100) / inGroup.length),
     };
+  }
+
+  pressLesson(l: Lesson) {
+    if (this.bookmarks.isDone(l.id)) {
+      this.sheetId = l.id;
+      this.sheetTitle = l.title;
+      this.sheetOpen = true;
+    }
+  }
+
+  closeSheet() {
+    this.sheetOpen = false;
+  }
+
+  markUnread() {
+    this.bookmarks.markUnread(this.sheetId);
+    this.sheetOpen = false;
   }
 
   openNav() {

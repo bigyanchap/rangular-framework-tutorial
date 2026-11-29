@@ -217,6 +217,13 @@ export class BookmarksService {
     }
   }
 
+  markUnread(id: number) {
+    if (this.isDone(id)) {
+      this.completions = this.completions.filter((c) => c.id !== id);
+      this.save();
+    }
+  }
+
   /**
    * The Learn page's reset: every check mark goes, in one save.
    * Bookmarks, the last visited lesson and the visit history

@@ -17,7 +17,7 @@
     <section *ngIf="searching">
     <section label="Search results" plain [meta]="results.length + ' found'">
       <list>
-        <row *ngFor="let l of results" avatar [avatarTone]="tileTone(l)" [avatarText]="tileText(l)" [title]="l.title" [subtitle]="l.subtitle" [time]="l.minutes" [actionIcon]="isSaved(l.id) ? 'bookmark' : 'bookmark-outline'" (action)="toggleBookmark(l.id)" [routerLink]="['/lesson', l.id]"></row>
+        <row *ngFor="let l of results" avatar [avatarTone]="tileTone(l)" [avatarText]="tileText(l)" [title]="l.title" [subtitle]="l.subtitle" [time]="l.minutes" [actionIcon]="isSaved(l.id) ? 'bookmark' : 'bookmark-outline'" (action)="toggleBookmark(l.id)" (longpress)="pressLesson(l)" [routerLink]="['/lesson', l.id]"></row>
       </list>
       <p *ngIf="query && results.length === 0">No lesson matches that search. Try a shorter word.</p>
     </section>
@@ -25,32 +25,32 @@
     <section *ngIf="!searching">
     <section label="Getting started" plain [meta]="starterMeta">
       <list>
-        <row *ngFor="let l of starterLessons" avatar [avatarTone]="tileTone(l)" [avatarText]="tileText(l)" [title]="l.title" [subtitle]="l.subtitle" [time]="l.minutes" [actionIcon]="isSaved(l.id) ? 'bookmark' : 'bookmark-outline'" (action)="toggleBookmark(l.id)" [routerLink]="['/lesson', l.id]"></row>
+        <row *ngFor="let l of starterLessons" avatar [avatarTone]="tileTone(l)" [avatarText]="tileText(l)" [title]="l.title" [subtitle]="l.subtitle" [time]="l.minutes" [actionIcon]="isSaved(l.id) ? 'bookmark' : 'bookmark-outline'" (action)="toggleBookmark(l.id)" (longpress)="pressLesson(l)" [routerLink]="['/lesson', l.id]"></row>
       </list>
     </section>
     <section label="Components and templates" plain [meta]="batchMeta">
       <list>
-        <row *ngFor="let l of batchLessons" avatar [avatarTone]="tileTone(l)" [avatarText]="tileText(l)" [title]="l.title" [subtitle]="l.subtitle" [time]="l.minutes" [actionIcon]="isSaved(l.id) ? 'bookmark' : 'bookmark-outline'" (action)="toggleBookmark(l.id)" [routerLink]="['/lesson', l.id]"></row>
+        <row *ngFor="let l of batchLessons" avatar [avatarTone]="tileTone(l)" [avatarText]="tileText(l)" [title]="l.title" [subtitle]="l.subtitle" [time]="l.minutes" [actionIcon]="isSaved(l.id) ? 'bookmark' : 'bookmark-outline'" (action)="toggleBookmark(l.id)" (longpress)="pressLesson(l)" [routerLink]="['/lesson', l.id]"></row>
       </list>
     </section>
     <section label="Forms and interaction" plain [meta]="formsMeta">
       <list>
-        <row *ngFor="let l of formsLessons" avatar [avatarTone]="tileTone(l)" [avatarText]="tileText(l)" [title]="l.title" [subtitle]="l.subtitle" [time]="l.minutes" [actionIcon]="isSaved(l.id) ? 'bookmark' : 'bookmark-outline'" (action)="toggleBookmark(l.id)" [routerLink]="['/lesson', l.id]"></row>
+        <row *ngFor="let l of formsLessons" avatar [avatarTone]="tileTone(l)" [avatarText]="tileText(l)" [title]="l.title" [subtitle]="l.subtitle" [time]="l.minutes" [actionIcon]="isSaved(l.id) ? 'bookmark' : 'bookmark-outline'" (action)="toggleBookmark(l.id)" (longpress)="pressLesson(l)" [routerLink]="['/lesson', l.id]"></row>
       </list>
     </section>
     <section label="Services, routing, and data" plain [meta]="dataMeta">
       <list>
-        <row *ngFor="let l of dataLessons" avatar [avatarTone]="tileTone(l)" [avatarText]="tileText(l)" [title]="l.title" [subtitle]="l.subtitle" [time]="l.minutes" [actionIcon]="isSaved(l.id) ? 'bookmark' : 'bookmark-outline'" (action)="toggleBookmark(l.id)" [routerLink]="['/lesson', l.id]"></row>
+        <row *ngFor="let l of dataLessons" avatar [avatarTone]="tileTone(l)" [avatarText]="tileText(l)" [title]="l.title" [subtitle]="l.subtitle" [time]="l.minutes" [actionIcon]="isSaved(l.id) ? 'bookmark' : 'bookmark-outline'" (action)="toggleBookmark(l.id)" (longpress)="pressLesson(l)" [routerLink]="['/lesson', l.id]"></row>
       </list>
     </section>
     <section label="The Material pieces" plain [meta]="piecesMeta">
       <list>
-        <row *ngFor="let l of piecesLessons" avatar [avatarTone]="tileTone(l)" [avatarText]="tileText(l)" [title]="l.title" [subtitle]="l.subtitle" [time]="l.minutes" [actionIcon]="isSaved(l.id) ? 'bookmark' : 'bookmark-outline'" (action)="toggleBookmark(l.id)" [routerLink]="['/lesson', l.id]"></row>
+        <row *ngFor="let l of piecesLessons" avatar [avatarTone]="tileTone(l)" [avatarText]="tileText(l)" [title]="l.title" [subtitle]="l.subtitle" [time]="l.minutes" [actionIcon]="isSaved(l.id) ? 'bookmark' : 'bookmark-outline'" (action)="toggleBookmark(l.id)" (longpress)="pressLesson(l)" [routerLink]="['/lesson', l.id]"></row>
       </list>
     </section>
     <section label="Beyond Angular" plain [meta]="beyondMeta">
       <list>
-        <row *ngFor="let l of beyondLessons" avatar [avatarTone]="tileTone(l)" [avatarText]="tileText(l)" [title]="l.title" [subtitle]="l.subtitle" [time]="l.minutes" [actionIcon]="isSaved(l.id) ? 'bookmark' : 'bookmark-outline'" (action)="toggleBookmark(l.id)" [routerLink]="['/lesson', l.id]"></row>
+        <row *ngFor="let l of beyondLessons" avatar [avatarTone]="tileTone(l)" [avatarText]="tileText(l)" [title]="l.title" [subtitle]="l.subtitle" [time]="l.minutes" [actionIcon]="isSaved(l.id) ? 'bookmark' : 'bookmark-outline'" (action)="toggleBookmark(l.id)" (longpress)="pressLesson(l)" [routerLink]="['/lesson', l.id]"></row>
       </list>
     </section>
     <p>100 lessons · Rangular framework 0.7.0</p>
@@ -64,4 +64,15 @@
       <button color="danger" (click)="confirmReset()">Reset all checks</button>
     </actions>
   </dialog>
+  <sheet [open]="sheetOpen" (close)="closeSheet()">
+    <section class="sheet-wrap">
+      <h3>{{ sheetTitle }}</h3>
+      <p>You marked this lesson as read.</p>
+      <section class="sheet-row" (click)="markUnread()">
+        <icon name="undo" size="20" color="primary"></icon>
+        <p class="sheet-row-text">Mark as unread</p>
+      </section>
+      <button variant="text" (click)="closeSheet()">Cancel</button>
+    </section>
+  </sheet>
 </section>

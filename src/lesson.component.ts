@@ -121,8 +121,8 @@ import { StreamsDemoComponent } from './demos/streams.component';
     .demo-box81 { background-color: #f4f9ff; border-width: 1px; border-color: #a8c7fa; padding: 16px; }
     .cmd-line { background-color: #e8f0fe; border-radius: 12px; padding: 12px; }
     .cmd-text { color: #0b57d0; font-weight: 700; font-size: 16px; letter-spacing: 1px; text-align: center; }
-    .build-line { margin-top: 24px; padding: 16px; }
-    .build-text { color: #5f6368; text-align: center; }
+    .unread-line { margin-top: 8px; padding: 12px; align-items: center; }
+    .unread-text { color: #0b57d0; font-weight: 700; text-align: center; }
   `],
 })
 export class LessonComponent {
@@ -152,10 +152,11 @@ export class LessonComponent {
       this.bookmarked = this.bookmarks.isBookmarked(this.lessonId);
       this.barTitle = 'Lesson ' + this.lessonId;
       this.hasCode = this.lesson.code !== '';
-      this.done = this.bookmarks.isDone(this.lessonId);
+      const isDoneNow = this.bookmarks.isDone(this.lessonId);
+      this.done = isDoneNow;
       this.progressPct = Math.round((this.lessonId * 100) / this.lessonService.lessons.length);
       this.sectionName = this.nameFor(this.lessonId);
-      this.nextLabel = this.labelFor(this.lessonId);
+      this.nextLabel = this.labelFor(this.lessonId, isDoneNow);
       this.implBlocks = this.buildImplBlocks(this.lesson.implementation || '');
     }
   }
@@ -196,9 +197,9 @@ export class LessonComponent {
     return id >= this.lessonService.lessons.length;
   }
 
-  labelFor(id: number) {
-    if (this.isLast(id)) return this.done ? 'Done · Back home' : 'Mark done · Finish';
-    return this.done ? 'Done · Next lesson' : 'Mark done · Next lesson';
+  labelFor(id: number, isDone: boolean) {
+    if (this.isLast(id)) return isDone ? 'Done · Back home' : 'Mark done · Finish';
+    return isDone ? 'Done · Next lesson' : 'Mark done · Next lesson';
   }
 
   prevLesson() {
@@ -216,6 +217,12 @@ export class LessonComponent {
         this.router.navigate(['/lesson', this.lessonId + 1]);
       }
     }
+  }
+
+  markUnread() {
+    this.bookmarks.markUnread(this.lessonId);
+    this.done = false;
+    this.nextLabel = this.labelFor(this.lessonId, false);
   }
 
   goHome() {
