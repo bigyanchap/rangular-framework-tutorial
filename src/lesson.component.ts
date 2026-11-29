@@ -121,6 +121,8 @@ import { StreamsDemoComponent } from './demos/streams.component';
     .demo-box81 { background-color: #f4f9ff; border-width: 1px; border-color: #a8c7fa; padding: 16px; }
     .cmd-line { background-color: #e8f0fe; border-radius: 12px; padding: 12px; }
     .cmd-text { color: #0b57d0; font-weight: 700; font-size: 16px; letter-spacing: 1px; text-align: center; }
+    .build-line { margin-top: 24px; padding: 16px; }
+    .build-text { color: #5f6368; text-align: center; }
   `],
 })
 export class LessonComponent {

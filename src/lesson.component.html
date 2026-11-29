@@ -433,4 +433,7 @@
     <button variant="text" [disabled]="lessonId <= 1" (click)="prevLesson()">Previous</button>
     <button (click)="markDoneNext()">{{ nextLabel }}</button>
   </actions>
+  <section *ngIf="lesson" class="build-line">
+    <p class="build-text">Every lesson puts one more piece in your hands. Pick a small idea of your own and build it with Rangular: write Angular, ship React Native.</p>
+  </section>
 </section>

@@ -61,4 +61,14 @@ export class AppComponent {
     this.shell.closeDrawer();
     this.router.navigate(['/about']);
   }
+
+  goPrivacy() {
+    this.shell.closeDrawer();
+    this.router.navigate(['/privacy']);
+  }
+
+  goDataPolicy() {
+    this.shell.closeDrawer();
+    this.router.navigate(['/data-policy']);
+  }
 }

@@ -1,38 +1,36 @@
 <section>
   <appbar pin tone="tint" title="About" back (back)="goBack()"></appbar>
-  <card class="hero">
-    <section class="hero-mark">
-      <icon name="logo" size="48"></icon>
-    </section>
-    <h2 class="hero-title">Rangular Tutorial</h2>
-    <p class="hero-text">Version 1.0.0 · 100 lessons</p>
-    <p class="hero-text">A step by step tutorial that teaches the Rangular framework: writing iOS and Android apps the Angular way. Every screen in this app, including this one, started as Angular code and was compiled by Rangular into React Native.</p>
-  </card>
-  <card>
-    <section icon="code" label="How the tutorial grows">
-      <p>Lessons follow the official Angular documentation, topic by topic. Each topic gets its Rangular equivalent: a short explanation, a Code block, a live demo, and a best practice.</p>
-    </section>
-  </card>
-  <card>
-    <section icon="bookmark" label="Bookmarks and your place">
-      <p>Your saved lessons, your recent lessons, and your progress are kept on this device only. Nothing is sent anywhere. They keep across restarts, so the lesson you were reading is still your place when you come back.</p>
-    </section>
-  </card>
-  <card>
-    <section icon="check" label="Private by design">
-      <p>There is no account and no sign in. The app asks for nothing about you, and there is nothing to leak.</p>
-    </section>
-  </card>
-  <card>
-    <section icon="home" label="Built with Rangular">
-      <p>Rangular Framework is Bigyan Chapagain's project on GitHub, and Rangular Tutorial is his own dogfooding project, tutorial, and documentation all put together.</p>
-      <p>The Rangular framework is open source under the Apache 2.0 license. This app is its tutorial and its test at the same time: if a lesson teaches it, this app uses it.</p>
-    </section>
-  </card>
-  <card>
-    <section icon="star" label="Made for the stores">
-      <p>This app is being prepared for release on the App Store and Google Play. All 100 lessons are complete, and the icon, splash artwork, and store listing are prepared. The store accounts and the submission itself are the remaining steps.</p>
-    </section>
-  </card>
-  <p>Rangular Tutorial 1.0.0 · Rangular framework 0.7.0</p>
+  <section class="head">
+    <icon name="logo" size="48"></icon>
+    <h2 class="head-title">Rangular Tutorial</h2>
+    <p class="head-sub">Version 1.0.0 · 100 lessons</p>
+    <p class="head-text">A step by step tutorial that teaches the Rangular framework: writing iOS and Android apps the Angular way. Every screen in this app, including this one, started as Angular code and was compiled by Rangular into React Native.</p>
+  </section>
+  <h3 class="sec">Why build with Rangular</h3>
+  <p class="claim">Write Angular, Ship React Native.</p>
+  <p>The vibe coding first framework for mobile apps, built for AI-driven software factories with rigorous verification at every step.</p>
+  <p class="claim">Vibe code is more deterministic now.</p>
+  <p>Nothing fails silently: 87 coded diagnostics, each with a written fix. A handler that names a missing method is a compile error, and a prop that does not exist is a compile error, with the near match named.</p>
+  <p>Strict mode is on by default in a scaffolded app. One command, rg verify, runs the whole gate: the strict build, the polish linter, your tests, and a render check. rg fix repairs the mechanical mistakes itself.</p>
+  <h3 class="sec">How the tutorial grows</h3>
+  <p>Lessons follow the official Angular documentation, topic by topic. Each topic gets its Rangular equivalent: a short explanation, a Code block, a live demo, and a best practice.</p>
+  <h3 class="sec">Your data stays yours</h3>
+  <p>Your saved lessons, your recent lessons, and your progress are kept on this device only. Nothing is sent anywhere. They keep across restarts, so the lesson you were reading is still your place when you come back.</p>
+  <p>There is no account and no sign in. The app asks for nothing about you, and there is nothing to leak.</p>
+  <h3 class="sec">Built with Rangular</h3>
+  <p>Rangular Framework is Bigyan Chapagain's project on GitHub, and Rangular Tutorial is his own dogfooding project, tutorial, and documentation all put together.</p>
+  <p>The Rangular framework is open source under the Apache 2.0 license. This app is its tutorial and its test at the same time: if a lesson teaches it, this app uses it.</p>
+  <h3 class="sec">Made for the stores</h3>
+  <p>This app is being prepared for release on the App Store and Google Play. All 100 lessons are complete, and the icon, splash artwork, and store listing are prepared. The store accounts and the submission itself are the remaining steps.</p>
+  <section class="link-row" (click)="goPrivacy()">
+    <icon name="lock" size="20"></icon>
+    <p class="link-label">Privacy policy</p>
+    <icon name="chevron-right" size="20"></icon>
+  </section>
+  <section class="link-row" (click)="goDataPolicy()">
+    <icon name="file" size="20"></icon>
+    <p class="link-label">Data policy</p>
+    <icon name="chevron-right" size="20"></icon>
+  </section>
+  <p class="foot">Rangular Tutorial 1.0.0 · Rangular framework 0.7.0</p>
 </section>

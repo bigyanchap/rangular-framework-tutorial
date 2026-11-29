@@ -1894,7 +1894,7 @@ __container.register(IotService, new IotService());
 __container.register(AlarmService, new AlarmService());
 __container.register(TodoService, new TodoService());
 
-const __navigator = new RgNavigator([{"path":"","redirectTo":"splash"},{"path":"splash"},{"path":"home"},{"path":"saved"},{"path":"history"},{"path":"progress","redirectTo":"history"},{"path":"lesson/:id"},{"path":"samples"},{"path":"samples/iot"},{"path":"samples/alarm"},{"path":"samples/breakout","redirectTo":"samples"},{"path":"samples/mario","redirectTo":"samples"},{"path":"samples/todo"},{"path":"samples/habit","redirectTo":"samples/todo"},{"path":"about"},{"path":"stack/:langs"},{"path":"reading-list/:run"},{"path":"paged-list"},{"path":"virtual-list"},{"path":"**"}]);
+const __navigator = new RgNavigator([{"path":"","redirectTo":"splash"},{"path":"splash"},{"path":"home"},{"path":"saved"},{"path":"history"},{"path":"progress","redirectTo":"history"},{"path":"lesson/:id"},{"path":"samples"},{"path":"samples/iot"},{"path":"samples/alarm"},{"path":"samples/breakout","redirectTo":"samples"},{"path":"samples/mario","redirectTo":"samples"},{"path":"samples/todo"},{"path":"samples/habit","redirectTo":"samples/todo"},{"path":"about"},{"path":"privacy"},{"path":"data-policy"},{"path":"stack/:langs"},{"path":"reading-list/:run"},{"path":"paged-list"},{"path":"virtual-list"},{"path":"**"}]);
 const __router = new Router(__navigator);
 
 const __snackBar = new SnackBar();
@@ -3113,6 +3113,11 @@ export function Lesson() {
             <RgButton variant="text" disabled={(lessonId <= 1)} onPress={() => prevLesson()}>Previous</RgButton>
             <RgButton onPress={() => markDoneNext()}>{nextLabel}</RgButton>
           </RgActions>
+        )}
+        {!!(lesson) && (
+          <RgSection style={styles.lessonBuildLine}>
+            <RgText variant="bodyLarge" style={styles.lessonBuildText}>Every lesson puts one more piece in your hands. Pick a small idea of your own and build it with Rangular: write Angular, ship React Native.</RgText>
+          </RgSection>
         )}
       </RgSection>
     );
@@ -7574,6 +7579,12 @@ export function About() {
   const goBack = () => {
     router.navigate(['/home']);
   };
+  const goPrivacy = () => {
+    router.navigate(['/privacy']);
+  };
+  const goDataPolicy = () => {
+    router.navigate(['/data-policy']);
+  };
   useEffect(() => {
     ngOnInit();
   }, []);
@@ -7582,41 +7593,113 @@ export function About() {
     return (
       <RgSection>
         <RgAppbar tone="tint" title="About" pin back onBack={() => goBack()} />
-        <RgCard style={styles.aboutHero}>
-          <RgSection style={styles.aboutHeroMark}>
-            <RgIcon name="logo" size={48} />
-          </RgSection>
-          <RgText variant="heading" style={styles.aboutHeroTitle}>Rangular Tutorial</RgText>
-          <RgText variant="bodyLarge" style={styles.aboutHeroText}>Version 1.0.0 · 100 lessons</RgText>
-          <RgText variant="bodyLarge" style={styles.aboutHeroText}>A step by step tutorial that teaches the Rangular framework: writing iOS and Android apps the Angular way. Every screen in this app, including this one, started as Angular code and was compiled by Rangular into React Native.</RgText>
-        </RgCard>
-        <RgCard>
-          <RgSection icon="code" label="How the tutorial grows">
-            <RgText variant="bodyLarge">Lessons follow the official Angular documentation, topic by topic. Each topic gets its Rangular equivalent: a short explanation, a Code block, a live demo, and a best practice.</RgText>
-          </RgSection>
-        </RgCard>
-        <RgCard>
-          <RgSection icon="bookmark" label="Bookmarks and your place">
-            <RgText variant="bodyLarge">Your saved lessons, your recent lessons, and your progress are kept on this device only. Nothing is sent anywhere. They keep across restarts, so the lesson you were reading is still your place when you come back.</RgText>
-          </RgSection>
-        </RgCard>
-        <RgCard>
-          <RgSection icon="check" label="Private by design">
-            <RgText variant="bodyLarge">There is no account and no sign in. The app asks for nothing about you, and there is nothing to leak.</RgText>
-          </RgSection>
-        </RgCard>
-        <RgCard>
-          <RgSection icon="home" label="Built with Rangular">
-            <RgText variant="bodyLarge">Rangular Framework is Bigyan Chapagain's project on GitHub, and Rangular Tutorial is his own dogfooding project, tutorial, and documentation all put together.</RgText>
-            <RgText variant="bodyLarge">The Rangular framework is open source under the Apache 2.0 license. This app is its tutorial and its test at the same time: if a lesson teaches it, this app uses it.</RgText>
-          </RgSection>
-        </RgCard>
-        <RgCard>
-          <RgSection icon="star" label="Made for the stores">
-            <RgText variant="bodyLarge">This app is being prepared for release on the App Store and Google Play. All 100 lessons are complete, and the icon, splash artwork, and store listing are prepared. The store accounts and the submission itself are the remaining steps.</RgText>
-          </RgSection>
-        </RgCard>
-        <RgText variant="bodyLarge">Rangular Tutorial 1.0.0 · Rangular framework 0.7.0</RgText>
+        <RgSection style={styles.aboutHead}>
+          <RgIcon name="logo" size={48} />
+          <RgText variant="heading" style={styles.aboutHeadTitle}>Rangular Tutorial</RgText>
+          <RgText variant="bodyLarge" style={styles.aboutHeadSub}>Version 1.0.0 · 100 lessons</RgText>
+          <RgText variant="bodyLarge" style={styles.aboutHeadText}>A step by step tutorial that teaches the Rangular framework: writing iOS and Android apps the Angular way. Every screen in this app, including this one, started as Angular code and was compiled by Rangular into React Native.</RgText>
+        </RgSection>
+        <RgText variant="title" style={styles.aboutSec}>Why build with Rangular</RgText>
+        <RgText variant="bodyLarge" style={styles.aboutClaim}>Write Angular, Ship React Native.</RgText>
+        <RgText variant="bodyLarge">The vibe coding first framework for mobile apps, built for AI-driven software factories with rigorous verification at every step.</RgText>
+        <RgText variant="bodyLarge" style={styles.aboutClaim}>Vibe code is more deterministic now.</RgText>
+        <RgText variant="bodyLarge">Nothing fails silently: 87 coded diagnostics, each with a written fix. A handler that names a missing method is a compile error, and a prop that does not exist is a compile error, with the near match named.</RgText>
+        <RgText variant="bodyLarge">Strict mode is on by default in a scaffolded app. One command, rg verify, runs the whole gate: the strict build, the polish linter, your tests, and a render check. rg fix repairs the mechanical mistakes itself.</RgText>
+        <RgText variant="title" style={styles.aboutSec}>How the tutorial grows</RgText>
+        <RgText variant="bodyLarge">Lessons follow the official Angular documentation, topic by topic. Each topic gets its Rangular equivalent: a short explanation, a Code block, a live demo, and a best practice.</RgText>
+        <RgText variant="title" style={styles.aboutSec}>Your data stays yours</RgText>
+        <RgText variant="bodyLarge">Your saved lessons, your recent lessons, and your progress are kept on this device only. Nothing is sent anywhere. They keep across restarts, so the lesson you were reading is still your place when you come back.</RgText>
+        <RgText variant="bodyLarge">There is no account and no sign in. The app asks for nothing about you, and there is nothing to leak.</RgText>
+        <RgText variant="title" style={styles.aboutSec}>Built with Rangular</RgText>
+        <RgText variant="bodyLarge">Rangular Framework is Bigyan Chapagain's project on GitHub, and Rangular Tutorial is his own dogfooding project, tutorial, and documentation all put together.</RgText>
+        <RgText variant="bodyLarge">The Rangular framework is open source under the Apache 2.0 license. This app is its tutorial and its test at the same time: if a lesson teaches it, this app uses it.</RgText>
+        <RgText variant="title" style={styles.aboutSec}>Made for the stores</RgText>
+        <RgText variant="bodyLarge">This app is being prepared for release on the App Store and Google Play. All 100 lessons are complete, and the icon, splash artwork, and store listing are prepared. The store accounts and the submission itself are the remaining steps.</RgText>
+        <RgSection onPress={() => goPrivacy()} style={styles.aboutLinkRow}>
+          <RgIcon name="lock" size={20} />
+          <RgText variant="bodyLarge" style={styles.aboutLinkLabel}>Privacy policy</RgText>
+          <RgIcon name="chevron-right" size={20} />
+        </RgSection>
+        <RgSection onPress={() => goDataPolicy()} style={styles.aboutLinkRow}>
+          <RgIcon name="file" size={20} />
+          <RgText variant="bodyLarge" style={styles.aboutLinkLabel}>Data policy</RgText>
+          <RgIcon name="chevron-right" size={20} />
+        </RgSection>
+        <RgText variant="bodyLarge" style={styles.aboutFoot}>Rangular Tutorial 1.0.0 · Rangular framework 0.7.0</RgText>
+      </RgSection>
+    );
+  } finally {
+    __sigTracker.current.end();
+  }
+}
+
+export function Privacy() {
+  const shell = __container.get<ShellService>(ShellService);
+  useSyncExternalStore((cb) => shell.__subscribe(cb), () => shell.__getVersion());
+  const router = __router;
+  const [, __sigBump] = useReducer((n: number) => n + 1, 0);
+  const __sigTracker = useRef(new SignalRenderTracker(__sigBump));
+  useEffect(() => () => { __sigTracker.current.dispose(); }, []);
+  const ngOnInit = () => {
+    shell.setPlace('privacy');
+  };
+  const goBack = () => {
+    router.navigate(['/home']);
+  };
+  useEffect(() => {
+    ngOnInit();
+  }, []);
+  __sigTracker.current.begin();
+  try {
+    return (
+      <RgSection>
+        <RgAppbar tone="tint" title="Privacy policy" pin back onBack={() => goBack()} />
+        <RgText variant="bodyLarge">Rangular Tutorial does not collect, store, or share any personal information. There is nothing to collect with: the app has no account, no sign in, no analytics, no advertising, and no tracking of any kind.</RgText>
+        <RgText variant="title" style={styles.privacySec}>What stays on your device</RgText>
+        <RgText variant="bodyLarge">Your lesson checks, your saved lessons, your visit history, and the data you type into the samples are kept on this device only, so the app can show them back to you. They are never sent anywhere. The Data policy page lists exactly what is kept and how to remove it.</RgText>
+        <RgText variant="title" style={styles.privacySec}>Network use</RgText>
+        <RgText variant="bodyLarge">The app does not phone home. One lesson is the single exception: the HttpClient lesson (lesson 63) asks a public test service, jsonplaceholder.typicode.com, for a sample user when the lesson opens, to show a real network answer. The request carries nothing about you.</RgText>
+        <RgText variant="title" style={styles.privacySec}>Changes and contact</RgText>
+        <RgText variant="bodyLarge">If this policy ever changes, the new text will ship inside the app and in PRIVACY_POLICY.md in the project repository on GitHub, bigyanchap/rangular-framework-tutorial. Questions can go to the repository's issues.</RgText>
+        <RgText variant="bodyLarge" style={styles.privacyFoot}>Last updated: 29 November 2026.</RgText>
+      </RgSection>
+    );
+  } finally {
+    __sigTracker.current.end();
+  }
+}
+
+export function DataPolicy() {
+  const shell = __container.get<ShellService>(ShellService);
+  useSyncExternalStore((cb) => shell.__subscribe(cb), () => shell.__getVersion());
+  const router = __router;
+  const [, __sigBump] = useReducer((n: number) => n + 1, 0);
+  const __sigTracker = useRef(new SignalRenderTracker(__sigBump));
+  useEffect(() => () => { __sigTracker.current.dispose(); }, []);
+  const ngOnInit = () => {
+    shell.setPlace('data-policy');
+  };
+  const goBack = () => {
+    router.navigate(['/home']);
+  };
+  useEffect(() => {
+    ngOnInit();
+  }, []);
+  __sigTracker.current.begin();
+  try {
+    return (
+      <RgSection>
+        <RgAppbar tone="tint" title="Data policy" pin back onBack={() => goBack()} />
+        <RgText variant="bodyLarge">This page lists every piece of data the app keeps, where it is kept, and how you remove it. The short version: everything lives on your device, and removing the app removes all of it.</RgText>
+        <RgText variant="title" style={styles.dataPolicySec}>What the app keeps</RgText>
+        <RgText variant="bodyLarge">Lesson progress: which lessons you marked done, and when.</RgText>
+        <RgText variant="bodyLarge">Saved lessons and history: your bookmarks, the last lesson you visited, and your recent lessons.</RgText>
+        <RgText variant="bodyLarge">Sample data: the to-dos, room settings, and alarm settings you enter in the three samples.</RgText>
+        <RgText variant="title" style={styles.dataPolicySec}>Where it is kept</RgText>
+        <RgText variant="bodyLarge">On a phone, in the app's own local database file, rangular-tutorial.db. On the web, in the browser's local storage for this site. In both cases the data never leaves the device and is never shared, sold, or sent to a third party.</RgText>
+        <RgText variant="title" style={styles.dataPolicySec}>How to remove it</RgText>
+        <RgText variant="bodyLarge">The Reset all checks button on the Learn page clears your lesson checks. Uninstalling the app removes everything it kept. On the web, clearing the site's data in your browser removes everything.</RgText>
+        <RgText variant="bodyLarge" style={styles.dataPolicyFoot}>Last updated: 29 November 2026.</RgText>
       </RgSection>
     );
   } finally {
@@ -8679,6 +8762,14 @@ export default function App() {
     shell.closeDrawer();
     router.navigate(['/about']);
   };
+  const goPrivacy = () => {
+    shell.closeDrawer();
+    router.navigate(['/privacy']);
+  };
+  const goDataPolicy = () => {
+    shell.closeDrawer();
+    router.navigate(['/data-policy']);
+  };
   __sigTracker.current.begin();
   try {
     return (
@@ -8697,6 +8788,8 @@ export default function App() {
               <RgRow icon="info" title="How to use this tutorial" onPress={() => openHowTo()} />
               <RgRow icon="play" title="Samples" selected={(shell.place === 'samples')} onPress={() => goSamples()} />
               <RgRow icon="info" title="About" selected={(shell.place === 'about')} onPress={() => goAbout()} />
+              <RgRow icon="lock" title="Privacy policy" selected={(shell.place === 'privacy')} onPress={() => goPrivacy()} />
+              <RgRow icon="file" title="Data policy" selected={(shell.place === 'data-policy')} onPress={() => goDataPolicy()} />
             </RgList>
             <RgText variant="bodyLarge" style={styles.drawerVersion}>Rangular framework 0.7.0</RgText>
           </RgDrawer>
@@ -8758,6 +8851,16 @@ export default function App() {
                 <About key={__route.path} />
               </ActivatedRouteContext.Provider>
             )}
+            {__route.routePath === "privacy" && (
+              <ActivatedRouteContext.Provider value={new ActivatedRoute(__route.params, __navigator)}>
+                <Privacy key={__route.path} />
+              </ActivatedRouteContext.Provider>
+            )}
+            {__route.routePath === "data-policy" && (
+              <ActivatedRouteContext.Provider value={new ActivatedRoute(__route.params, __navigator)}>
+                <DataPolicy key={__route.path} />
+              </ActivatedRouteContext.Provider>
+            )}
             {__route.routePath === "stack/:langs" && (
               <ActivatedRouteContext.Provider value={new ActivatedRoute(__route.params, __navigator)}>
                 <Stack key={__route.path} />
@@ -8808,6 +8911,8 @@ const styles = StyleSheet.create({
   lessonDemoBox81: {"backgroundColor":"#f4f9ff","borderWidth":1,"borderColor":"#a8c7fa","padding":16},
   lessonCmdLine: {"backgroundColor":"#e8f0fe","borderRadius":12,"padding":12},
   lessonCmdText: {"color":"#0b57d0","fontWeight":700,"fontSize":16,"letterSpacing":1,"textAlign":"center"},
+  lessonBuildLine: {"marginTop":24,"padding":16},
+  lessonBuildText: {"color":"#5f6368","textAlign":"center"},
   classStyleDemoLookSunny: {"color":"#b07d10","fontWeight":700},
   classStyleDemoLookRainy: {"color":"#546e7a"},
   classStyleDemoLookBig: {"fontSize":20,"fontWeight":600},
@@ -8919,10 +9024,19 @@ const styles = StyleSheet.create({
   samplesSampleMain: {"flex":1},
   samplesSampleIc: {"width":44,"height":44,"borderRadius":9999,"backgroundColor":"#e8f0fe","alignItems":"center","justifyContent":"center"},
   samplesSampleChev: {"width":28,"height":28,"borderRadius":9999,"backgroundColor":"#e8f0fe","alignItems":"center","justifyContent":"center"},
-  aboutHero: {"backgroundColor":"#0b57d0","borderWidth":0,"borderRadius":16,"padding":16},
-  aboutHeroMark: {"width":48,"height":48,"alignItems":"center","justifyContent":"center"},
-  aboutHeroTitle: {"color":"#ffffff"},
-  aboutHeroText: {"color":"#d3e3fd"},
+  aboutHead: {"alignItems":"center","gap":8,"padding":16},
+  aboutHeadTitle: {"textAlign":"center"},
+  aboutHeadSub: {"color":"#5f6368","textAlign":"center"},
+  aboutHeadText: {"textAlign":"center"},
+  aboutSec: {"marginTop":24},
+  aboutClaim: {"fontWeight":700},
+  aboutLinkRow: {"flexDirection":"row","alignItems":"center","gap":12,"padding":12,"marginTop":8},
+  aboutLinkLabel: {"flex":1},
+  aboutFoot: {"color":"#5f6368","textAlign":"center","marginTop":24},
+  privacySec: {"marginTop":24},
+  privacyFoot: {"color":"#5f6368","marginTop":24},
+  dataPolicySec: {"marginTop":24},
+  dataPolicyFoot: {"color":"#5f6368","marginTop":24},
   iotSampleRoomCard: {"gap":8,"padding":16},
   iotSampleRoomHead: {"flexDirection":"row","alignItems":"center","gap":12},
   iotSampleRoomTitle: {"flex":1},

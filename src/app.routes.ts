@@ -6,6 +6,8 @@ import { HistoryComponent } from './history.component';
 import { LessonComponent } from './lesson.component';
 import { SamplesComponent } from './samples.component';
 import { AboutComponent } from './about.component';
+import { PrivacyComponent } from './privacy.component';
+import { DataPolicyComponent } from './data-policy.component';
 import { IotSampleComponent } from './iot-sample.component';
 import { AlarmSampleComponent } from './alarm-sample.component';
 import { TodoSampleComponent } from './todo-sample.component';
@@ -31,6 +33,8 @@ export const routes: Routes = [
   { path: 'samples/todo', component: TodoSampleComponent },
   { path: 'samples/habit', redirectTo: 'samples/todo' },
   { path: 'about', component: AboutComponent },
+  { path: 'privacy', component: PrivacyComponent },
+  { path: 'data-policy', component: DataPolicyComponent },
   { path: 'stack/:langs', component: StackComponent },
   { path: 'reading-list/:run', component: ReadingListComponent },
   { path: 'paged-list', component: PagedListComponent },
