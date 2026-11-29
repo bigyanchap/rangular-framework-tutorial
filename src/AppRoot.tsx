@@ -7602,7 +7602,7 @@ export function About() {
         <RgText variant="title" style={styles.aboutSec}>Why build with Rangular</RgText>
         <RgText variant="bodyLarge" style={styles.aboutClaim}>Write Angular, Ship React Native.</RgText>
         <RgText variant="bodyLarge">The vibe coding first framework for mobile apps, built for AI-driven software factories with rigorous verification at every step.</RgText>
-        <RgText variant="bodyLarge" style={styles.aboutClaim}>Vibe code is more deterministic now.</RgText>
+        <RgText variant="bodyLarge" style={styles.aboutClaim}>Mobile Apps Development with AI agents is more deterministic now.</RgText>
         <RgText variant="bodyLarge">Nothing fails silently: 87 coded diagnostics, each with a written fix. A handler that names a missing method is a compile error, and a prop that does not exist is a compile error, with the near match named.</RgText>
         <RgText variant="bodyLarge">Strict mode is on by default in a scaffolded app. One command, rg verify, runs the whole gate: the strict build, the polish linter, your tests, and a render check. rg fix repairs the mechanical mistakes itself.</RgText>
         <RgText variant="title" style={styles.aboutSec}>How the tutorial grows</RgText>
