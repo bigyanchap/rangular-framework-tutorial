@@ -14,7 +14,11 @@
       <p *ngIf="teamForm.get('members').at(i).invalid && teamForm.get('members').at(i).touched">Member name is required.</p>
     </div>
   </div>
-  <button (click)="addMember()">Add member</button>
+  <section class="add-member" (click)="addMember()">
+    <icon name="plus" color="primary" size="24"></icon>
+    <p class="add-line">Add</p>
+    <p class="add-line">member</p>
+  </section>
   <p>Group value: {{ teamForm.value | json }}</p>
   <button type="submit" [disabled]="teamForm.invalid">Save team</button>
 </form>

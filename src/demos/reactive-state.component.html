@@ -1,8 +1,8 @@
 <form [formGroup]="profileForm" (submit)="save()">
   <input label="Name" placeholder="Your name" formControlName="name">
-  <p *ngIf="profileForm.get('name').invalid && profileForm.get('name').touched">Name is required.</p>
+  <p class="field-error" *ngIf="profileForm.get('name').invalid && profileForm.get('name').touched">Name is required.</p>
   <input label="Email" placeholder="you@example.com" formControlName="email">
-  <p *ngIf="profileForm.get('email').invalid && profileForm.get('email').touched">Enter a valid email address.</p>
+  <p class="field-error" *ngIf="profileForm.get('email').invalid && profileForm.get('email').touched">Enter a valid email address.</p>
   <p>Group valid: {{ profileForm.valid ? 'yes' : 'no' }}</p>
   <p>Group touched: {{ profileForm.touched ? 'yes' : 'no' }}</p>
   <p>Group dirty: {{ profileForm.dirty ? 'yes' : 'no' }}</p>

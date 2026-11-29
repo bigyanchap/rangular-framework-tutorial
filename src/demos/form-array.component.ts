@@ -18,6 +18,8 @@ import { FormArray, FormControl, FormGroup, Validators } from '@angular/forms';
     .member-row { flex-direction: row; gap: 8px; }
     .member-field { flex: 1; }
     .member-del { width: 48px; height: 48px; margin-top: 16px; align-items: center; justify-content: center; }
+    .add-member { width: 76px; height: 76px; border-radius: 16px; background-color: #e8f0fe; align-items: center; justify-content: center; gap: 4px; }
+    .add-line { color: #0b57d0; font-size: 14px; font-weight: 700; }
   `],
 })
 export class FormArrayDemoComponent {

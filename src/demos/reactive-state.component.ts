@@ -10,6 +10,9 @@ import { FormControl, FormGroup, Validators } from '@angular/forms';
 @Component({
   selector: 'app-reactive-state-demo',
   templateUrl: './reactive-state.component.html',
+  styles: [`
+    .field-error { color: #b3261e; margin-top: -12px; }
+  `],
 })
 export class ReactiveStateDemoComponent {
   profileForm = new FormGroup({

@@ -10,6 +10,9 @@ import { FormBuilder, Validators } from '@angular/forms';
 @Component({
   selector: 'app-form-builder-demo',
   templateUrl: './form-builder.component.html',
+  styles: [`
+    .field-error { color: #b3261e; margin-top: -12px; }
+  `],
 })
 export class FormBuilderDemoComponent {
   signupForm = this.fb.group({
