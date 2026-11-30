@@ -12,6 +12,6 @@ The app does not phone home. One lesson is the single exception: the HttpClient 
 
 ## Changes and contact
 
-If this policy ever changes, the new text will ship inside the app and in PRIVACY_POLICY.md in the project repository on GitHub, bigyanchap/rangular-framework-tutorial. Questions can go to the repository's issues.
+If this policy ever changes, the new text will ship inside the app and in PRIVACY_POLICY.md in the project repository on GitHub, bigyanchap/rangular-tutorial. Questions can go to the repository's issues.
 
 Last updated: 29 November 2026.
