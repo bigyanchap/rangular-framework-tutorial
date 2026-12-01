@@ -313,11 +313,11 @@ framework repo.
 The compile itself is one short command, run in this folder:
 
 ```sh
-rg build
+rangular build
 ```
 
 With no arguments it compiles `src/app.component.ts` and writes
-`src/AppRoot.tsx`; then restart Expo. That command needs the `rg` CLI
+`src/AppRoot.tsx`; then restart Expo. That command needs the `rangular` CLI
 on your PATH. From a clone, the same compile spelled out is:
 
 ```sh
