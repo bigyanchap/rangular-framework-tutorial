@@ -6,6 +6,10 @@ practice on the same screen.
 
 Rangular has one simple promise: write Angular, run native. You write components in TypeScript with HTML templates, the Angular way, and Rangular compiles them into React Native code that runs on iOS and Android.
 
+Structured like Angular. Compiled light like React Native.
+
+Structure is the Angular way of organizing an app: components with templates, services behind dependency injection, one obvious place for each piece. Compiled light means the compiler emits plain React Native code for exactly what was written. No Angular framework runtime ships inside the app, so the app stays small.
+
 This app is built with the Rangular framework itself. Every screen, starting with the
 splash screen, began as Angular style source in `src/` and was compiled
 into `src/AppRoot.tsx`. The tutorial is also the test: if Rangular has a
@@ -39,7 +43,7 @@ repo cloned to run the tutorial.
   natural title size. Home's app bar has the menu icon at the left;
   it opens a drawer with navigation to Home and About, and a footer
   line naming the framework version the app runs on (Rangular
-  framework 1.1.0). The Splash screen has no app bar, by design.
+  framework 1.1.1). The Splash screen has no app bar, by design.
 - Splash screen: what Rangular is and what this app is, in two short
   cards, with a Start learning button.
 - Home: a search field over all 100 lessons (title, subtitle, and
