@@ -1924,7 +1924,7 @@ export function Splash() {
         <RgCode>{snippet}</RgCode>
         <RgText variant="bodyLarge" style={styles.splashEntryStats}>100 lessons · Live demos · Free</RgText>
         <RgButton onPress={() => __router.navigateByUrl("/home")}>Start learning</RgButton>
-        <RgText variant="bodyLarge" style={styles.splashEntryFoot}>Rangular framework 1.0.0 · No account needed</RgText>
+        <RgText variant="bodyLarge" style={styles.splashEntryFoot}>Rangular framework 1.1.0 · No account needed</RgText>
       </RgSection>
     );
   } finally {
@@ -2148,7 +2148,7 @@ export function Home() {
                   ))}
                 </RgList>
               </RgSection>
-              <RgText variant="bodyLarge">100 lessons · Rangular framework 1.0.0</RgText>
+              <RgText variant="bodyLarge">100 lessons · Rangular framework 1.1.0</RgText>
               <RgButton color="danger" onPress={() => askReset()}>Reset all checks</RgButton>
             </RgSection>
           )}
@@ -7744,7 +7744,7 @@ export function About() {
           <RgText variant="bodyLarge" style={styles.aboutLinkLabel}>Data policy</RgText>
           <RgIcon name="chevron-right" size={20} />
         </RgSection>
-        <RgText variant="bodyLarge" style={styles.aboutFoot}>Rangular Tutorial 1.0.0 · Rangular framework 1.0.0</RgText>
+        <RgText variant="bodyLarge" style={styles.aboutFoot}>Rangular Tutorial 1.0.0 · Rangular framework 1.1.0</RgText>
       </RgSection>
     );
   } finally {
@@ -8910,7 +8910,7 @@ export default function App() {
               <RgRow icon="lock" title="Privacy policy" selected={(shell.place === 'privacy')} onPress={() => goPrivacy()} />
               <RgRow icon="file" title="Data policy" selected={(shell.place === 'data-policy')} onPress={() => goDataPolicy()} />
             </RgList>
-            <RgText variant="bodyLarge" style={styles.drawerVersion}>Rangular framework 1.0.0</RgText>
+            <RgText variant="bodyLarge" style={styles.drawerVersion}>Rangular framework 1.1.0</RgText>
           </RgDrawer>
           <RgDialog title="How to use this tutorial" open={shell.howToOpen} onClose={() => closeHowTo()}>
             <RgText variant="bodyLarge">Start at Lesson 1 and go in order. Tap a lesson, read it, try its demo, then mark it done and move to the next one.</RgText>

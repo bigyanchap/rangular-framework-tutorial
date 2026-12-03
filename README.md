@@ -46,7 +46,7 @@ repo cloned to run the tutorial.
   natural title size. Home's app bar has the menu icon at the left;
   it opens a drawer with navigation to Home and About, and a footer
   line naming the framework version the app runs on (Rangular
-  framework 0.1.2). The Splash screen has no app bar, by design.
+  framework 1.1.0). The Splash screen has no app bar, by design.
 - Splash screen: what Rangular is and what this app is, in two short
   cards, with a Start learning button.
 - Home: a search field over all 95 lessons (title, subtitle, and
