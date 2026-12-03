@@ -21,21 +21,15 @@
     ],
     "scheme": "rangular-tutorial",
     "slug": "rangular-framework-tutorial",
-    "splash": {
-      "backgroundColor": "#1e1e1e",
-      "image": "./assets/splash.png",
-      "resizeMode": "contain"
-    },
     "version": "1.0.0",
     "plugins": [
       "expo-sqlite",
-      "expo-audio",
       [
-        "expo-notifications",
+        "expo-splash-screen",
         {
-          "sounds": [
-            "./assets/alarm-tone.wav"
-          ]
+          "image": "./assets/splash.png",
+          "backgroundColor": "#1e1e1e",
+          "resizeMode": "contain"
         }
       ]
     ]

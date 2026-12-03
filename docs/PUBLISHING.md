@@ -52,13 +52,13 @@ docs/STORE_LISTING.md.
 1. Finish the lessons, checking each on a real phone. (Done: the curriculum and the reader features are complete.)
 2. Add icon and splash artwork. (Done, and the listing is
    drafted.)
-3. First remove the two unused modules, then link the EAS
-   project, run a preview build, and test it. Removal means:
-   expo-audio and the whole expo-notifications plugin block
-   come out of app.json (the plugin block names a sound file,
-   ./assets/alarm-tone.wav, that no longer exists, and prebuild
-   fails on a missing sound file), and both packages come out
-   of package.json. Nothing in the app uses either module, so this cleanup is scheduled for publish time.
+3. Link the EAS project, run a preview build, and test it.
+   The two unused modules are already removed (done
+   2026-12-03, ahead of the expo-doctor pass): expo-audio and
+   expo-notifications are out of app.json and package.json.
+   Nothing in the app used either module, and the old plugin
+   block named a sound file, ./assets/alarm-tone.wav, that no
+   longer exists, which would have failed prebuild.
 4. Prepare listings and screenshots. (Listings drafted;
    screenshots still need a real device.)
 5. Submit production builds to both stores.
