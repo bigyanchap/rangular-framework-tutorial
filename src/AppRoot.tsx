@@ -2148,7 +2148,7 @@ export function Home() {
                   ))}
                 </RgList>
               </RgSection>
-              <RgText variant="bodyLarge">100 lessons · Rangular framework 1.1.1</RgText>
+              <RgText variant="bodyLarge">100 lessons · Rangular framework 1.1.2</RgText>
               <RgButton color="danger" onPress={() => askReset()}>Reset all checks</RgButton>
             </RgSection>
           )}
@@ -7720,7 +7720,7 @@ export function About() {
         </RgSection>
         <RgText variant="title" style={styles.aboutSec}>Why build with Rangular</RgText>
         <RgText variant="bodyLarge" style={styles.aboutClaim}>Write Angular, Ship React Native.</RgText>
-        <RgText variant="bodyLarge">The vibe coding first framework for mobile apps, built for AI-driven software factories with rigorous verification at every step.</RgText>
+        <RgText variant="bodyLarge">The first framework built for vibe coding, for iOS and Android apps. Built for AI-driven software factories with rigorous verification at every step.</RgText>
         <RgText variant="bodyLarge" style={styles.aboutClaim}>Mobile Apps Development with AI agents is more deterministic now.</RgText>
         <RgText variant="bodyLarge">Nothing fails silently: 87 coded diagnostics, each with a written fix. A handler that names a missing method is a compile error, and a prop that does not exist is a compile error, with the near match named.</RgText>
         <RgText variant="bodyLarge">Strict mode is on by default in a scaffolded app. One command, rangular verify, runs the whole gate: the strict build, the polish linter, your tests, and a render check. rangular fix repairs the mechanical mistakes itself.</RgText>
@@ -7746,7 +7746,7 @@ export function About() {
           <RgText variant="bodyLarge" style={styles.aboutLinkLabel}>Data policy</RgText>
           <RgIcon name="chevron-right" size={20} />
         </RgSection>
-        <RgText variant="bodyLarge" style={styles.aboutFoot}>Rangular Tutorial 1.0.0 · Rangular framework 1.1.1</RgText>
+        <RgText variant="bodyLarge" style={styles.aboutFoot}>Rangular Tutorial 1.0.0 · Rangular framework 1.1.2</RgText>
       </RgSection>
     );
   } finally {
