@@ -15,9 +15,7 @@ already in place.
   Production uses store distribution and auto increment.
 - A standalone repo: clone, npm install, and run, with no dependency
   on a second repo at run time.
-- Content complete: all 95 lessons are written, each with a live
-  demo, and the app comforts (search, bookmarks, resume, try it
-  fields) are in.
+- Content complete: all 100 lessons are written, each with a live demo, and the reader features (search, bookmarks, resume, and Try it fields) are finished.
 - App icon and splash artwork, drawn by script and wired in
   app.json: assets/icon.png (1024 by 1024), assets/adaptive-icon.png
   (the Android adaptive foreground), and assets/splash.png, over the
@@ -27,12 +25,10 @@ already in place.
   short and full descriptions, keywords, category (Education),
   support URL, and privacy answers.
 
-## Needed before store submission (Bigyan's side)
+## Needed before store submission (the maintainer's side)
 
-- An EAS account and project id linked in app.json (extra.eas).
-  Builds run with: eas build --platform all --profile production
-- Apple Developer account (for iOS) and Google Play Console account
-  (for Android), both in Bigyan's name.
+- An Expo Application Services (EAS) account and project id linked in app.json (extra.eas). Builds run with: eas build --platform all --profile production
+- Apple Developer account (for iOS) and Google Play Console account (for Android), both held by the project maintainer.
 - Screenshots from a real device, in the sizes each store asks for.
 - The submission itself, after a preview build has been tested on
   a real phone.
@@ -53,8 +49,7 @@ docs/STORE_LISTING.md.
 
 ## Order of work
 
-1. Finish lesson batches, checking each on a real phone. (Done:
-   the curriculum and the app comforts are complete.)
+1. Finish the lessons, checking each on a real phone. (Done: the curriculum and the reader features are complete.)
 2. Add icon and splash artwork. (Done, and the listing is
    drafted.)
 3. First remove the two unused modules, then link the EAS
@@ -63,13 +58,11 @@ docs/STORE_LISTING.md.
    come out of app.json (the plugin block names a sound file,
    ./assets/alarm-tone.wav, that no longer exists, and prebuild
    fails on a missing sound file), and both packages come out
-   of package.json. (Bigyan's decision, 2026-11-24: leave this
-   to publish time; nothing in the app uses either module.)
+   of package.json. Nothing in the app uses either module, so this cleanup is scheduled for publish time.
 4. Prepare listings and screenshots. (Listings drafted;
    screenshots still need a real device.)
 5. Submit production builds to both stores.
 6. Host the web version on GitHub Pages (free): publish the
    Expo web export from this repo so the whole tutorial is
    browsable at bigyanchap.github.io/rangular-tutorial,
-   beside the store apps. (Bigyan's reminder, 2026-11-23: do
-   this during publishing, not before.)
+   beside the store apps. Do this during publishing, not before.

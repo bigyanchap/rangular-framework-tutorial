@@ -4,21 +4,14 @@ Learn Rangular the way W3Schools teaches the web: short lessons in order,
 each with a plain explanation, a Code block, a live demo, and a best
 practice on the same screen.
 
-Rangular is simple to say: write Angular, run native. You write
-components in TypeScript with HTML templates, the Angular way, and
-Rangular compiles them into React Native code that runs on iOS and
-Android.
+Rangular has one simple promise: write Angular, run native. You write components in TypeScript with HTML templates, the Angular way, and Rangular compiles them into React Native code that runs on iOS and Android.
 
 This app is built with the Rangular framework itself. Every screen, starting with the
 splash screen, began as Angular style source in `src/` and was compiled
 into `src/AppRoot.tsx`. The tutorial is also the test: if Rangular has a
 gap, this app will find it.
 
-This app will be published on the App Store and Google Play. This
-build carries the complete tutorial: splash screen, lesson engine,
-lessons 1 to 95, and the app comforts: search across lessons,
-bookmarks, resume where you left off, and try it fields in the
-most hands on lessons.
+This app will be published on the App Store and Google Play. This build carries the complete tutorial: splash screen, lesson engine, lessons 1 to 100, and the reader features: search across lessons, bookmarks, resume where you left off, and Try it fields in the most hands-on lessons, where a value you type or slide drives the demo live.
 
 ## Run it on your Mac and phone
 
@@ -49,26 +42,28 @@ repo cloned to run the tutorial.
   framework 1.1.0). The Splash screen has no app bar, by design.
 - Splash screen: what Rangular is and what this app is, in two short
   cards, with a Start learning button.
-- Home: a search field over all 95 lessons (title, subtitle, and
+- Home: a search field over all 100 lessons (title, subtitle, and
   explanation; the result rows open their lessons, and clearing
   the search restores the groups), a continue row that reopens
   the last lesson you read, a bookmarks group, and the lesson
   list in six groups (lessons 1 to 5, lessons 6 to 25, lessons
-  26 to 45, lessons 46 to 65, lessons 66 to 76, then lessons
-  77 to 95), with a how to use card and a coming next card.
+  26 to 47, lessons 48 to 67, lessons 68 to 78, then lessons
+  79 to 100), with a how to use card and a coming next card.
   About lives in the menu now, not in a list on Home.
 - Search, bookmarks, and resume: every lesson's header card
   carries a bookmark toggle, and a root bookmarks service holds
   the bookmarked lessons and the last opened lesson for Home.
   That state is saved on the device, so bookmarks and your
   place keep across restarts. Nothing is sent anywhere.
-- Try it fields: lessons 3, 8, 15, 16, 25, 84, and 91 carry a
-  field labelled Try it inside the demo, prefilled with the
-  demo's starting value and driving the demo live as you type
-  or slide: your name in the greeting, your own line in three
-  styles, a price for the currency pipes, minutes for the
-  duration pipe, the themed panel's heading, the rating from a
-  value, and Wednesday's minutes in all three charts.
+- Try it fields: lessons 3, 6, 8, 15, 16, 25, 53, 88, and 95
+  carry a field labelled Try it inside the demo, prefilled with
+  the demo's starting value and driving the demo live as you
+  type or slide: your name in the greeting, a task list that
+  grows and shrinks, your own line in three styles, a price for
+  the currency pipes, minutes for the duration pipe, the themed
+  panel's heading, a shelf added to quietly and then properly,
+  the rating from a value, and Wednesday's minutes in all three
+  charts.
 - Lessons 1 to 5, each with the same layout: a header card with the
   explanation, a Code section showing the lesson's code in the
   framework's editor styled code block, a live demo where the topic
@@ -113,7 +108,7 @@ repo cloned to run the tutorial.
   24. Chips, badges, and progress: filters, counts, a storage bar,
       and a sync spinner
   25. Theming: a small screen bound light and dark by one switcher
-- Lessons 26 to 45 (Batch 2: forms and interaction), in the same
+- Lessons 26 to 47 (Forms and interaction), in the same
   layout, each with a live demo component:
   26. Template driven forms with ngModel: name and city fields,
       and a greeting built from the fields
@@ -134,147 +129,139 @@ repo cloned to run the tutorial.
       yet, and the lesson says so plainly)
   34. Reactive FormGroup: a profile form whose group value
       prints live as JSON
-  35. Reactive validators and group state: rules in code, and a
-      group state panel
-  36. Setting values from code: fill and clear buttons using
-      setValue, and a counter fed by valueChanges
-  37. Date pickers: start and end day wheels for a trip
-  38. Time and datetime pickers: a time wheel on five minute
-      steps, and the combined datetime mode
-  39. Bottom sheets: a sort order sheet with a radio group
-      inside
-  40. Dialogs: a delete confirmation with an actions row
-  41. SnackBar messages with actions: a plain save message, and
-      delete with Undo
-  42. Autocomplete inputs: folder suggestions on an ordinary
-      input
-  43. Sliders: brightness on steps of 5, focus minutes on steps
-      of 15
-  44. Choice controls in a form: a preferences form saved under
-      one summary
-  45. A complete form: sign up, with validators, a terms
-      checkbox, a gated submit, and a SnackBar after the save
-- Lessons 46 to 65 (Batch 3: services, routing, and data), in
-  the same layout, each with a live demo component:
-  46. Services: a QuoteService the component only reads and
-      advances
-  47. Constructor injection: two services handed in, both used
-      by one tap
-  48. providedIn root: a writer and a reader component sharing
-      one notebook service, with nothing passed between them
-  49. The container: a report service injecting a counter
-      service, the component knowing only the top layer
-  50. Sharing state between components: an editor and a
-      greeter sibling, wired only by a profile service
-  51. Updating service state: a quiet mutation the screen
-      never shows, beside a proper assignment that shows at
-      once
-  52. A service as the store: a quote browser saving into a
-      favourites service, a second component reading it
-  53. Signals: no signal() here, stated plainly; a minutes
-      field in a service and a derived hours text read by a
-      method, the pattern Rangular offers today
-  54. Routes and the outlet: this app's own route table, with
-      real links out of the lesson
-  55. routerLink: rows carrying array links to real lessons,
-      and a string link to About
-  56. Route parameters: rows sending different numbers into
-      the one lesson/:id entry, and a button reopening the
-      lesson itself
-  57. ActivatedRoute: a demo reading this lesson's own id
-      from the snapshot and from paramMap, counting emissions
-  58. Programmatic navigation: type a lesson number and a
-      method navigates there; navigateByUrl and navigate to
-      fixed places beside it
-  59. Redirects and the wildcard: a button opening a path that
-      does not exist, and one opening the root path, both
-      leaving the lesson on purpose
-  60. What routing does not do yet: the limits stated plainly,
-      and a diary gate demoing the check before you navigate
-  61. HttpClient: a real GET to a public practice API, with
-      loading and error arrows (in the browser preview the
-      client is a stub and the demo waits at Loading, and the
-      lesson says so)
-  62. Loading, error, and data: a user list that loads on
-      open, with a spinner, a retry on failure, and rows on
-      success
-  63. Data services: a UserService owning the request and the
-      state, paged through three users by a component that
-      only reads
-  64. Capstone part 1: a practice log service with quick add
-      buttons and a reading list, the data layer only
-  65. Capstone part 2: the practice log whole: a name input,
-      minute choice buttons, a gated add, a remove per entry,
-      the running total, and a toast; entries from lesson 64
-      are still there, because the service outlives the screen
-- Lessons 66 to 76 (Batch 4: the Material pieces), in the
-  same layout, each with a live demo component:
-  66. Menu: a message actions panel whose items run, report
-      the pick below, and close the menu; a divider stands
-      before Delete
-  67. Drawer: a mailbox panel whose three section buttons
-      set the section on the screen behind and close it
-  68. Select: a city picker starting on its placeholder,
-      showing the picked option code below
-  69. Select in a form: a visit form where the select joins
-      an ngModel input and a switch, and the gated save reads
-      the stored field
-  70. Stepper: scheduling a practice in three steps, moved
-      by header taps, by pick buttons, and by Back and
-      Continue alike
-  71. Grid list: four place tiles in two columns, then three
-      short tiles in three columns
-  72. Grid list, masonry mode: six day tiles of very uneven
-      heights, dealt into two stacks so they stagger
-  73. Tree: a folder tree three levels deep, Inbox starting
-      expanded from its seed, Archive closed
-  74. Tooltip: one long press hint on each pressable host:
-      a button, a row, and an icon button, with taps recorded
-  75. Divider: a morning routine in three groups, held apart
-      by two hairlines and nothing else
-  76. Tables in depth: a sortable, paged table over a list
-      that renders the bound array in its own order below,
-      proving the array never moves while you sort
-- Lessons 77 to 95 (Batch 5: beyond Angular), in the same
+  35. Reactive forms: FormBuilder. The same form tree, built from
+      config tuples
+  36. Reactive forms: FormArray. A dynamic list of controls, one
+      input per row
+  37. Reactive validators and group state. Validators in code, and a
+      group valid when all controls are
+  38. Setting values from code. SetValue fills a control, and
+      valueChanges reports it
+  39. Choice controls in a form. How switch, checkbox, and radio
+      join a form
+  40. A complete form: sign up. The template driven capstone: a full
+      sign up form
+  41. Date pickers. Mode date: year, month, and day wheels
+  42. Time and datetime pickers. Mode time, and the combined
+      datetime mode
+  43. Bottom sheets. Options in a panel that slides up
+  44. Dialogs. A centred question with an actions row
+  45. SnackBar messages with actions. A toast with one action: the
+      Undo pattern
+  46. Autocomplete inputs. Suggestions on an ordinary input:
+      [options]
+  47. Sliders. Pick a number on a rail: min, max, step
+- Lessons 48 to 67 (Services, routing, and data), in the same
   layout, each with a live demo component:
-  77. Bottom navigation: a small screen whose three panels
-      follow the bar pinned under it, one item badged
-  78. Pull to refresh: a list whose refresh prepends a fresh
-      note and counts the pulls
-  79. Infinite scroll: a reading list whose next page appends
-      at the end, with a done line and a reset
-  80. Skeleton: a profile card traded with its skeleton shape
-      by one loading flag
-  81. Swipe row actions: an inbox where Star reports below
-      and Delete really removes the row
-  82. File picker: a photo pick reported by name, and a
-      multiple document pick listed as rows (on the phone the
-      real pickers open; in the preview the browser picker
-      stands in, and the lesson says so)
-  83. Input masks: a phone field and a member code, formatted
-      as you type, the formatted string as the value
-  84. Rating: stars whose number names a verdict word below
-  85. The OTP input: six digit boxes with a progress line and
-      a clear button
-  86. Carousel: three teaching cards paged by swipe, dots,
-      and chevrons
-  87. Timeline: one morning in three entries on a dotted rail
-  88. Calendar: a month view whose tapped day prints as an
-      ISO string, with the seed day restored by a button
-  89. Avatars and avatar groups: five people folded at three,
-      then initials and a photo standing alone
-  90. Empty state: an inbox that starts empty, loads, and
-      clears back to nothing
-  91. Charts: one week of minutes as bar, line, and pie over
-      a single array the buttons change
-  92. Editor: marked text with bold, italic, and list lines,
-      and a button that appends a line
-  93. Images and the lightbox: a web photo at a declared size
-      that opens full screen with a caption
-  94. Colour picker: a hex value with a swatch, a palette
-      sheet, and a reset to the starting blue
-  95. Breadcrumbs: a three crumb path whose first two crumbs
-      switch a place line, the last one plain
+  48. Services: shared work in one place. One class holds the data
+      and the logic, every screen shares it
+  49. Constructor injection. Declare what you need; the framework
+      hands it over
+  50. providedIn root: one instance for the whole app. The
+      singleton: every injector gets the same service
+  51. The container: how instances are made. Dependency order, and
+      services that use services
+  52. Sharing state between components. Siblings talk through a
+      service, not through each other
+  53. Updating service state: assign, do not mutate. The reactivity
+      contract: a new value tells the screens
+  54. A service as the store. One source of truth that screens only
+      read and request
+  55. Signals: signal(), computed() and effect(). Real Angular
+      signals: read by calling, write with set and update
+  56. Routes and the outlet. One table of paths, one outlet in the
+      shell
+  57. routerLink: links that navigate. A string for fixed paths, an
+      array when a value travels
+  58. Route parameters. The :id segment: one path, many screens
+  59. ActivatedRoute: reading the parameter in code. Snapshot for
+      the value now, paramMap for the stream
+  60. Programmatic navigation: the Router service. Navigate from
+      code, when a tap is not a link
+  61. Redirects and the wildcard route. The empty path sends you on;
+      ** catches the rest
+  62. What routing does not do yet. No guards, resolvers, or lazy
+      routes; the check before you navigate
+  63. HttpClient: asking the network. A real GET over fetch,
+      answered as JSON
+  64. Loading, error, and data: honest request states. Every request
+      shows where it stands
+  65. Data services: HTTP behind a service. Components render; the
+      service fetches and holds
+  66. Capstone, part 1: the activity log service. Build a small real
+      app: first the data layer
+  67. Capstone, part 2: the activity log, whole. Form, list, totals,
+      and a toast: the batch in one screen
+- Lessons 68 to 78 (The Material pieces), in the same
+  layout, each with a live demo component:
+  68. Menu: actions for one thing. A small panel of choices, with
+      Angular Material menu
+  69. Drawer: a panel from the left. Navigation that slides over the
+      screen, MatSidenav in over mode
+  70. Select: picking one from a list. The dropdown control,
+      MatSelect with the controls contract
+  71. Select in a form. One contract among the others, read by the
+      save handler
+  72. Stepper: a task in steps. A wizard with the tabs contract,
+      MatStepper
+  73. Grid list: tiles in columns. Equal shares of the width,
+      MatGridList
+  74. Grid list, masonry mode. The same tiles, dealt into stacks so
+      uneven heights stagger
+  75. Tree: folders that open. Nested nodes that manage their own
+      expansion, MatTree
+  76. Tooltip: a hint on long press. MatTooltip, in the only form a
+      phone has
+  77. Divider: one quiet line. A hairline that separates groups,
+      MatDivider
+  78. Tables in depth: sorting and paging. The table view state, and
+      why your array is safe
+- Lessons 79 to 100 (Beyond Angular), in the same
+  layout, each with a live demo component:
+  79. Bottom navigation: destinations at the thumb. Bottom-nav and
+      nav-item, a piece Angular leaves to you
+  80. Pull to refresh. The refreshing flag and the refresh event, on
+      screen and on list
+  81. Infinite scroll: the endReached event. Append the next page
+      when the end is near
+  82. Pagination: numbered pages. The same list in numbered pages,
+      with a place to return to
+  83. Virtual scrolling: render only what is seen. A thousand rows
+      behind fifteen views
+  84. Skeleton: standing in for content. Placeholder shapes while
+      the real thing loads
+  85. Swipe row actions. Row-action declarations that live inside
+      the row
+  86. File picker: photos and documents. The picker hands back file
+      information, not files
+  87. Input masks: format while typing. A pattern on an ordinary
+      input, in 9, A, and star
+  88. Rating: stars on the contract. One number in, one number out,
+      no half stars
+  89. The OTP input: one code, digit boxes. One string over a hidden
+      field, complete only at full length
+  90. Carousel: pages you swipe. Projected children as pages, the
+      stepper index contract
+  91. Timeline: a journey on a rail. Timeline-item declarations with
+      a title and a time
+  92. Calendar: a month to look at. A browsing month view, and why
+      it is not a form picker
+  93. Avatars and avatar groups. Initials or a photo, and the +N
+      fold
+  94. Empty state: the friendly nothing. One named block for the day
+      the list is empty
+  95. Charts: one data shape, three drawings. Bar, line, and pie
+      over label and value pairs
+  96. Editor: notes as blocks. Bold with stars and lists with
+      dashes, not a WYSIWYG
+  97. Images and the lightbox. A declared size, and a photo that
+      opens full screen
+  98. Colour picker: a hex value with a swatch. The shared data
+      palette, plus one custom hex row
+  99. Breadcrumbs: where you are, as a path. Crumb declarations, and
+      the last one is not a link
+  100. Observables: streams you make yourself. Subject,
+       BehaviorSubject, scan and the async pipe
 - About screen: what the app is, how the tutorial grows, and the
   store plan. Reached from the drawer on Home; its back chevron
   returns to Home, like the lesson screens.
@@ -328,9 +315,7 @@ npm test
 node dist/packages/cli/src/cli.js build ../rangular-tutorial/src/app.component.ts --out ../rangular-tutorial/src/AppRoot.tsx
 ```
 
-Run that from the framework repo folder, with this repo cloned beside
-it. In normal use, leave recompiling to the build process:
-each delivered batch arrives with its compiled `AppRoot.tsx` included.
+Run that from the framework repo folder, with this repo cloned beside it. In normal use you do not need to recompile at all: every update to this app arrives with its compiled `src/AppRoot.tsx` included.
 
 ## Rules this app follows
 

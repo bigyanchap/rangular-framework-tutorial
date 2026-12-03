@@ -28,7 +28,7 @@ the Angular way, and Rangular compiles them into React Native
 code that runs on iOS and Android. This app is built with
 Rangular itself, so every screen is proof the compiler works.
 
-The tutorial has 95 lessons in six groups:
+The tutorial has 100 lessons in six groups:
 
 - Getting started: your first component, interpolation, event
   binding, and property binding.
@@ -45,10 +45,7 @@ The tutorial has 95 lessons in six groups:
   calendars, colour pickers, and the pieces Angular leaves to
   you.
 
-App comforts included: search across all 95 lessons, bookmarks,
-a continue row that reopens the last lesson you read, and try it
-fields in the most hands on lessons, where your own values drive
-the demo live.
+Extra features included: search across all 100 lessons, bookmarks, a continue row that reopens the last lesson you read, and try it fields in the most hands on lessons, where your own values drive the demo live.
 
 Who it is for: Angular developers who want their skills to reach
 mobile, mobile developers who already think in components and

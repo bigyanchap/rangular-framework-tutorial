@@ -11,6 +11,11 @@ Problems found while checking are classified: tutorial app problems
 are fixed in this repo, Rangular problems are fixed in the Rangular
 repo with tests.
 
+A note on lesson numbers: the app was renumbered as lessons were
+added and reordered. Numbers in the batch sections below follow the
+numbering in use when each batch was written. The current catalogue,
+in the app's present order, is the lesson list in README.md.
+
 ## Batch 0: the basic app (done)
 
 - Splash screen: what Rangular is, what this app is.
@@ -121,33 +126,11 @@ dependency injection, routing, and HTTP.
 19. Capstone, part 1: the practice log service
 20. Capstone, part 2: the practice log, whole
 
-All twenty lessons are written, each with a live demo component
-under `src/demos/`. The demos for the routing lessons navigate
-inside this app's real routes, and the HTTP demos make real
-requests to a public practice API (JSONPlaceholder). The
-framework limits are taught honestly in their lessons: Angular
-signals are not compiled yet, so lesson 53 teaches the field
-and derived method pattern Rangular offers today; DI has no
-provider arrays, useClass or useValue swaps, or injection
-tokens, and unknown tokens and dependency cycles are build
-errors (DI_UNKNOWN_TOKEN, DI_CYCLE); the reactivity contract
-is assignment, so lesson 51 shows a mutation that leaves the
-screen stale next to an assignment that updates it; routing
-has no guards, resolvers, lazy loading, child routes, or
-routerLinkActive, and an entry using one is a
-GEN_ROUTE_UNSUPPORTED error, so lesson 60 teaches the check
-before you navigate pattern; paramMap emits the plain params
-object (read as params.id, not a ParamMap with .get), and a
-parameter only change remounts the component; HttpClient is
-an Observable-lite with subscribe only, and in the browser
-preview it is a stub that never answers, which lessons 61 to
-63 state plainly.
+All twenty lessons are written, each with a live demo component under `src/demos/`. The demos for the routing lessons navigate inside this app's real routes, and the HTTP demos make real requests to a public practice API (JSONPlaceholder). The framework limits are taught honestly in their lessons: dependency injection (DI) has no provider arrays, useClass or useValue swaps, or injection tokens, and unknown tokens and dependency cycles are build errors (DI_UNKNOWN_TOKEN, DI_CYCLE); state changes reach the screen only when a field is assigned a new value, so lesson 53 shows a mutation that leaves the screen stale next to an assignment that updates it; routing has no guards, resolvers, lazy loading, child routes, or routerLinkActive, and an entry using one is a GEN_ROUTE_UNSUPPORTED error, so lesson 62 teaches the check before you navigate pattern; paramMap emits the plain params object (read as params.id, not a ParamMap with .get), and a parameter only change remounts the component; HttpClient returns a real RxJS Observable, and in the browser preview HTTP requests are not sent, which lessons 63 to 65 state plainly.
 
 ## Batch 4: lessons 66 to 76 (written)
 
-The Material pieces batch: the ten pieces Stage 14 of the
-framework added, plus the grid list masonry mode and a deeper
-table lesson. Eleven lessons, one per piece.
+The Material pieces batch: ten user interface pieces modelled on the Angular Material library that the framework added in a later round of work, plus the grid list masonry mode and a deeper table lesson. Eleven lessons, one per piece.
 
 1. Menu and menu-item: actions for one thing
 2. Drawer: the navigation panel from the left
@@ -174,16 +157,11 @@ belongs on button, row, and icon-button only, and anywhere
 else warns GEN_TOOLTIP_HOST; and the table lesson proves on
 screen that sorting and paging work on a copy, because the
 bound array rendered below the table never changes its order.
-Masonry is a mode of grid list (a beyond Angular piece from
-Stage 15) taught here with the grid lessons, since it is the
-same tags and tiles.
+Masonry is a mode of grid list (one of the beyond Angular pieces covered in Batch 5) taught here with the grid lessons, since it is the same tags and tiles.
 
 ## Batch 5: lessons 77 to 95 (written)
 
-The beyond Angular batch: the pieces Stage 15 of the framework
-added, which Angular core, Material, and CDK do not provide by
-default. Nineteen lessons, one per piece, with infinite scroll
-split from pull to refresh so each event gets its own lesson.
+The beyond Angular batch: pieces the framework added that Angular core, the Angular Material library, and the Angular CDK (Component Dev Kit) do not provide by default. Nineteen lessons, one per piece, with infinite scroll split from pull to refresh so each event gets its own lesson.
 
 1. Bottom navigation: destinations at the thumb
 2. Pull to refresh
@@ -224,17 +202,14 @@ scroll view only; and the file picker hands back file
 information (name, uri, size, type), never the bytes, opens
 through expo-image-picker and expo-document-picker on the
 phone, and in the preview the browser's own picker stands in
-with the file name as the uri. Masonry, the remaining Stage
-15 piece, was taught earlier as lesson 72 with the grid
-lessons, because it is a mode of grid list.
+with the file name as the uri. Masonry, the one remaining piece from this group, was taught earlier as lesson 72 with the grid lessons, because it is a mode of grid list.
 
 ## After the batches (done, in one finishing pass)
 
-The four items below were finished together in one pass, at
-Bigyan's order, rather than in further batches.
+The four items below were finished together in one final round of work, rather than in further batches.
 
 - Search across lessons: done. Home has a search field; typing
-  filters all 95 lessons by title, subtitle, and intro text,
+  filters all 100 lessons by title, subtitle, and intro text,
   in the class, and the result rows open their lessons.
   Clearing the search restores the groups.
 - Bookmarks and resume where you left off: done. A root
@@ -266,10 +241,4 @@ Bigyan's order, rather than in further batches.
   lesson 93 (charts, a Wednesday minutes slider). The form
   and mask demos were already try it in effect and were left
   as they are.
-- Store release: prepared as far as it goes without Bigyan's
-  accounts. Icon, adaptive icon, and splash artwork are drawn
-  and wired in app.json (see assets/), and the listing is
-  drafted in docs/STORE_LISTING.md. Still needed from Bigyan:
-  an EAS account and project link, an Apple Developer account,
-  a Google Play Console account, real device screenshots, and
-  the submission. See docs/PUBLISHING.md.
+- Store release: prepared as far as it goes without the maintainer's accounts. Icon, adaptive icon, and splash artwork are drawn and wired in app.json (see assets/), and the listing is drafted in docs/STORE_LISTING.md. Still needed from the maintainer: an EAS (Expo Application Services) account and project link, an Apple Developer account, a Google Play Console account, real device screenshots, and the submission. See docs/PUBLISHING.md.
