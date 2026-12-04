@@ -6,6 +6,7 @@ import { HistoryComponent } from './history.component';
 import { LessonComponent } from './lesson.component';
 import { SamplesComponent } from './samples.component';
 import { AboutComponent } from './about.component';
+import { InstallComponent } from './install.component';
 import { PrivacyComponent } from './privacy.component';
 import { DataPolicyComponent } from './data-policy.component';
 import { IotSampleComponent } from './iot-sample.component';
@@ -32,6 +33,7 @@ export const routes: Routes = [
   { path: 'samples/mario', redirectTo: 'samples' },
   { path: 'samples/todo', component: TodoSampleComponent },
   { path: 'samples/habit', redirectTo: 'samples/todo' },
+  { path: 'install', component: InstallComponent },
   { path: 'about', component: AboutComponent },
   { path: 'privacy', component: PrivacyComponent },
   { path: 'data-policy', component: DataPolicyComponent },

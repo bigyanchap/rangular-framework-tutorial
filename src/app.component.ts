@@ -57,6 +57,11 @@ export class AppComponent {
     this.router.navigate(['/samples']);
   }
 
+  goInstall() {
+    this.shell.closeDrawer();
+    this.router.navigate(['/install']);
+  }
+
   goAbout() {
     this.shell.closeDrawer();
     this.router.navigate(['/about']);

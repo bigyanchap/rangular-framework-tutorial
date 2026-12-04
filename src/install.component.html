@@ -1,0 +1,77 @@
+<section>
+  <appbar pin tone="tint" title="Installing Rangular" back (back)="goBack()"></appbar>
+  <p>This page takes you from nothing to your first Rangular app running on your phone. It assumes no earlier knowledge of Rangular.</p>
+  <h3 class="sec">You need</h3>
+  <p>A computer, Mac or Windows.</p>
+  <p>A phone, iPhone or Android.</p>
+  <p>The phone and the computer on the same Wi-Fi network.</p>
+  <p>About 15 minutes.</p>
+  <h3 class="sec">Step 1: Install Node</h3>
+  <p>Rangular runs on Node.</p>
+  <p>1. Open a terminal. On a Mac, open the Terminal app. On Windows, open Windows Terminal or Command Prompt.</p>
+  <p>2. Check the Node version.</p>
+  <code>node -v</code>
+  <p>3. The version must be 22 or higher. Node 24 LTS is the best choice.</p>
+  <p>4. If Node is missing or too old, download Node 24 LTS from nodejs.org and install it.</p>
+  <p>5. Close the terminal and open it again. This step matters after a new Node install.</p>
+  <p>6. Check one more time.</p>
+  <code>node -v</code>
+  <p>7. Check that npm came with it.</p>
+  <code>npm -v</code>
+  <p>8. If npm shows no version, the Node install is not complete. Install Node again.</p>
+  <h3 class="sec">Step 2: Install the Rangular CLI</h3>
+  <p>Pick the one case that matches you.</p>
+  <p class="case">Case A: This is your first Rangular install.</p>
+  <p>1.</p>
+  <code>npm install -g @rangular-framework/cli@latest</code>
+  <p>2. Go to Step 3.</p>
+  <p class="case">Case B: You installed Rangular before and you want the newest version.</p>
+  <p>1.</p>
+  <code>npm install -g @rangular-framework/cli@latest</code>
+  <p>2. Go to Step 3.</p>
+  <p class="case">Case C: You installed Rangular before and you want a clean start.</p>
+  <p>1. Remove the old install.</p>
+  <code>npm uninstall -g @rangular-framework/cli</code>
+  <p>2. If npm says the package is not installed, that is fine. Go to the next step.</p>
+  <p>3. Check that the removal worked.</p>
+  <code>npm list -g @rangular-framework/cli</code>
+  <p>4. The list must be empty.</p>
+  <p>5. Install fresh.</p>
+  <code>npm install -g @rangular-framework/cli@latest</code>
+  <p>6. Go to Step 3.</p>
+  <h3 class="sec">Step 3: Check the install</h3>
+  <p>1.</p>
+  <code>rangular --version</code>
+  <p>2. The answer is one version number.</p>
+  <p>3. The README of this project shows the current version near the top. Your number must match it.</p>
+  <p>4. If the terminal says the command is not found, close the terminal and open it again. Then run the check one more time.</p>
+  <h3 class="sec">Step 4: Make your first app</h3>
+  <p>1. Go to the folder where you keep your projects. On a Mac, an example is:</p>
+  <code>cd ~/Projects</code>
+  <p>On Windows, an example is:</p>
+  <code>cd C:\Projects</code>
+  <p>2. Make the app.</p>
+  <code>rangular init my-first-app --app</code>
+  <p>3. The init step creates the app, installs its packages, and aligns them. Wait until it ends. It prints the maintainer note and the steps to run when it is done.</p>
+  <p>4. Go into the app folder.</p>
+  <code>cd my-first-app</code>
+  <p>5. This step is not optional. The run command in the next step works only inside the app folder.</p>
+  <h3 class="sec">Step 5: Run the app on your phone</h3>
+  <p>1. If you do not have Expo Go on your phone, install it now. It is free in the App Store and in the Play Store. Use the latest version.</p>
+  <p>2. Start the app.</p>
+  <code>npx expo start</code>
+  <p>3. The terminal shows a QR code.</p>
+  <p>4. Scan the QR code with Expo Go. On an iPhone, the Camera app can scan it too.</p>
+  <p>5. Wait for the first load. The first load builds the app bundle and can take two or three minutes. This is normal.</p>
+  <p>6. The welcome page opens on your phone. You are up and running.</p>
+  <p>7. Tap Explore Examples to see the sample apps.</p>
+  <p>8. To stop the app, press Ctrl and C together in the terminal.</p>
+  <p>You can also open the my-first-app folder in an editor such as VS Code or Cursor to read the code. The code that describes the screens lives in the src folder.</p>
+  <h3 class="sec">If the phone does not load the app</h3>
+  <p>Expo Go can show the message "It is taking longer than it should". Work through these checks in order.</p>
+  <p>1. Wait once, for a full three minutes. A first load is slow.</p>
+  <p>2. Check that the phone and the computer are on the same Wi-Fi network. A phone on mobile data cannot reach the computer.</p>
+  <p>3. Look at the address in the terminal, under the QR code. It must be an address on your Wi-Fi network, the address of your computer. If it shows a different network, connect the computer to the same Wi-Fi as the phone.</p>
+  <p>4. Stop the app with Ctrl and C. Run npx expo start again. Scan the new QR code.</p>
+  <p>5. If the app still does not load, restart Expo Go on the phone and scan again.</p>
+</section>

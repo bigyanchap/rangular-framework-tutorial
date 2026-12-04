@@ -1901,7 +1901,7 @@ __container.register(IotService, new IotService());
 __container.register(AlarmService, new AlarmService());
 __container.register(TodoService, new TodoService());
 
-const __navigator = new RgNavigator([{"path":"","redirectTo":"splash"},{"path":"splash"},{"path":"home"},{"path":"saved"},{"path":"history"},{"path":"progress","redirectTo":"history"},{"path":"lesson/:id"},{"path":"samples"},{"path":"samples/iot"},{"path":"samples/alarm"},{"path":"samples/breakout","redirectTo":"samples"},{"path":"samples/mario","redirectTo":"samples"},{"path":"samples/todo"},{"path":"samples/habit","redirectTo":"samples/todo"},{"path":"about"},{"path":"privacy"},{"path":"data-policy"},{"path":"stack/:langs"},{"path":"reading-list/:run"},{"path":"paged-list"},{"path":"virtual-list"},{"path":"**"}]);
+const __navigator = new RgNavigator([{"path":"","redirectTo":"splash"},{"path":"splash"},{"path":"home"},{"path":"saved"},{"path":"history"},{"path":"progress","redirectTo":"history"},{"path":"lesson/:id"},{"path":"samples"},{"path":"samples/iot"},{"path":"samples/alarm"},{"path":"samples/breakout","redirectTo":"samples"},{"path":"samples/mario","redirectTo":"samples"},{"path":"samples/todo"},{"path":"samples/habit","redirectTo":"samples/todo"},{"path":"install"},{"path":"about"},{"path":"privacy"},{"path":"data-policy"},{"path":"stack/:langs"},{"path":"reading-list/:run"},{"path":"paged-list"},{"path":"virtual-list"},{"path":"**"}]);
 const __router = new Router(__navigator);
 
 const __snackBar = new SnackBar();
@@ -7754,6 +7754,108 @@ export function About() {
   }
 }
 
+export function Install() {
+  const shell = __container.get<ShellService>(ShellService);
+  useSyncExternalStore((cb) => shell.__subscribe(cb), () => shell.__getVersion());
+  const router = __router;
+  const [, __sigBump] = useReducer((n: number) => n + 1, 0);
+  const __sigTracker = useRef(new SignalRenderTracker(__sigBump));
+  useEffect(() => () => { __sigTracker.current.dispose(); }, []);
+  const ngOnInit = () => {
+    shell.setPlace('install');
+  };
+  const goBack = () => {
+    router.navigate(['/home']);
+  };
+  useEffect(() => {
+    ngOnInit();
+  }, []);
+  __sigTracker.current.begin();
+  try {
+    return (
+      <RgSection>
+        <RgAppbar tone="tint" title="Installing Rangular" pin back onBack={() => goBack()} />
+        <RgText variant="bodyLarge">This page takes you from nothing to your first Rangular app running on your phone. It assumes no earlier knowledge of Rangular.</RgText>
+        <RgText variant="title" style={styles.installSec}>You need</RgText>
+        <RgText variant="bodyLarge">A computer, Mac or Windows.</RgText>
+        <RgText variant="bodyLarge">A phone, iPhone or Android.</RgText>
+        <RgText variant="bodyLarge">The phone and the computer on the same Wi-Fi network.</RgText>
+        <RgText variant="bodyLarge">About 15 minutes.</RgText>
+        <RgText variant="title" style={styles.installSec}>Step 1: Install Node</RgText>
+        <RgText variant="bodyLarge">Rangular runs on Node.</RgText>
+        <RgText variant="bodyLarge">1. Open a terminal. On a Mac, open the Terminal app. On Windows, open Windows Terminal or Command Prompt.</RgText>
+        <RgText variant="bodyLarge">2. Check the Node version.</RgText>
+        <RgCode>node -v</RgCode>
+        <RgText variant="bodyLarge">3. The version must be 22 or higher. Node 24 LTS is the best choice.</RgText>
+        <RgText variant="bodyLarge">4. If Node is missing or too old, download Node 24 LTS from nodejs.org and install it.</RgText>
+        <RgText variant="bodyLarge">5. Close the terminal and open it again. This step matters after a new Node install.</RgText>
+        <RgText variant="bodyLarge">6. Check one more time.</RgText>
+        <RgCode>node -v</RgCode>
+        <RgText variant="bodyLarge">7. Check that npm came with it.</RgText>
+        <RgCode>npm -v</RgCode>
+        <RgText variant="bodyLarge">8. If npm shows no version, the Node install is not complete. Install Node again.</RgText>
+        <RgText variant="title" style={styles.installSec}>Step 2: Install the Rangular CLI</RgText>
+        <RgText variant="bodyLarge">Pick the one case that matches you.</RgText>
+        <RgText variant="bodyLarge" style={styles.installCase}>Case A: This is your first Rangular install.</RgText>
+        <RgText variant="bodyLarge">1.</RgText>
+        <RgCode>npm install -g @rangular-framework/cli@latest</RgCode>
+        <RgText variant="bodyLarge">2. Go to Step 3.</RgText>
+        <RgText variant="bodyLarge" style={styles.installCase}>Case B: You installed Rangular before and you want the newest version.</RgText>
+        <RgText variant="bodyLarge">1.</RgText>
+        <RgCode>npm install -g @rangular-framework/cli@latest</RgCode>
+        <RgText variant="bodyLarge">2. Go to Step 3.</RgText>
+        <RgText variant="bodyLarge" style={styles.installCase}>Case C: You installed Rangular before and you want a clean start.</RgText>
+        <RgText variant="bodyLarge">1. Remove the old install.</RgText>
+        <RgCode>npm uninstall -g @rangular-framework/cli</RgCode>
+        <RgText variant="bodyLarge">2. If npm says the package is not installed, that is fine. Go to the next step.</RgText>
+        <RgText variant="bodyLarge">3. Check that the removal worked.</RgText>
+        <RgCode>npm list -g @rangular-framework/cli</RgCode>
+        <RgText variant="bodyLarge">4. The list must be empty.</RgText>
+        <RgText variant="bodyLarge">5. Install fresh.</RgText>
+        <RgCode>npm install -g @rangular-framework/cli@latest</RgCode>
+        <RgText variant="bodyLarge">6. Go to Step 3.</RgText>
+        <RgText variant="title" style={styles.installSec}>Step 3: Check the install</RgText>
+        <RgText variant="bodyLarge">1.</RgText>
+        <RgCode>rangular --version</RgCode>
+        <RgText variant="bodyLarge">2. The answer is one version number.</RgText>
+        <RgText variant="bodyLarge">3. The README of this project shows the current version near the top. Your number must match it.</RgText>
+        <RgText variant="bodyLarge">4. If the terminal says the command is not found, close the terminal and open it again. Then run the check one more time.</RgText>
+        <RgText variant="title" style={styles.installSec}>Step 4: Make your first app</RgText>
+        <RgText variant="bodyLarge">1. Go to the folder where you keep your projects. On a Mac, an example is:</RgText>
+        <RgCode>cd ~/Projects</RgCode>
+        <RgText variant="bodyLarge">On Windows, an example is:</RgText>
+        <RgCode>cd C:\Projects</RgCode>
+        <RgText variant="bodyLarge">2. Make the app.</RgText>
+        <RgCode>rangular init my-first-app --app</RgCode>
+        <RgText variant="bodyLarge">3. The init step creates the app, installs its packages, and aligns them. Wait until it ends. It prints the maintainer note and the steps to run when it is done.</RgText>
+        <RgText variant="bodyLarge">4. Go into the app folder.</RgText>
+        <RgCode>cd my-first-app</RgCode>
+        <RgText variant="bodyLarge">5. This step is not optional. The run command in the next step works only inside the app folder.</RgText>
+        <RgText variant="title" style={styles.installSec}>Step 5: Run the app on your phone</RgText>
+        <RgText variant="bodyLarge">1. If you do not have Expo Go on your phone, install it now. It is free in the App Store and in the Play Store. Use the latest version.</RgText>
+        <RgText variant="bodyLarge">2. Start the app.</RgText>
+        <RgCode>npx expo start</RgCode>
+        <RgText variant="bodyLarge">3. The terminal shows a QR code.</RgText>
+        <RgText variant="bodyLarge">4. Scan the QR code with Expo Go. On an iPhone, the Camera app can scan it too.</RgText>
+        <RgText variant="bodyLarge">5. Wait for the first load. The first load builds the app bundle and can take two or three minutes. This is normal.</RgText>
+        <RgText variant="bodyLarge">6. The welcome page opens on your phone. You are up and running.</RgText>
+        <RgText variant="bodyLarge">7. Tap Explore Examples to see the sample apps.</RgText>
+        <RgText variant="bodyLarge">8. To stop the app, press Ctrl and C together in the terminal.</RgText>
+        <RgText variant="bodyLarge">You can also open the my-first-app folder in an editor such as VS Code or Cursor to read the code. The code that describes the screens lives in the src folder.</RgText>
+        <RgText variant="title" style={styles.installSec}>If the phone does not load the app</RgText>
+        <RgText variant="bodyLarge">Expo Go can show the message "It is taking longer than it should". Work through these checks in order.</RgText>
+        <RgText variant="bodyLarge">1. Wait once, for a full three minutes. A first load is slow.</RgText>
+        <RgText variant="bodyLarge">2. Check that the phone and the computer are on the same Wi-Fi network. A phone on mobile data cannot reach the computer.</RgText>
+        <RgText variant="bodyLarge">3. Look at the address in the terminal, under the QR code. It must be an address on your Wi-Fi network, the address of your computer. If it shows a different network, connect the computer to the same Wi-Fi as the phone.</RgText>
+        <RgText variant="bodyLarge">4. Stop the app with Ctrl and C. Run npx expo start again. Scan the new QR code.</RgText>
+        <RgText variant="bodyLarge">5. If the app still does not load, restart Expo Go on the phone and scan again.</RgText>
+      </RgSection>
+    );
+  } finally {
+    __sigTracker.current.end();
+  }
+}
+
 export function Privacy() {
   const shell = __container.get<ShellService>(ShellService);
   useSyncExternalStore((cb) => shell.__subscribe(cb), () => shell.__getVersion());
@@ -8879,6 +8981,10 @@ export default function App() {
     shell.closeDrawer();
     router.navigate(['/samples']);
   };
+  const goInstall = () => {
+    shell.closeDrawer();
+    router.navigate(['/install']);
+  };
   const goAbout = () => {
     shell.closeDrawer();
     router.navigate(['/about']);
@@ -8908,6 +9014,7 @@ export default function App() {
               <RgRow icon="history" title="History" selected={(shell.place === 'history')} onPress={() => goHistory()} />
               <RgRow icon="info" title="How to use this tutorial" onPress={() => openHowTo()} />
               <RgRow icon="play" title="Samples" selected={(shell.place === 'samples')} onPress={() => goSamples()} />
+              <RgRow icon="download" title="Installing Rangular" selected={(shell.place === 'install')} onPress={() => goInstall()} />
               <RgRow icon="info" title="About" selected={(shell.place === 'about')} onPress={() => goAbout()} />
               <RgRow icon="lock" title="Privacy policy" selected={(shell.place === 'privacy')} onPress={() => goPrivacy()} />
               <RgRow icon="file" title="Data policy" selected={(shell.place === 'data-policy')} onPress={() => goDataPolicy()} />
@@ -8965,6 +9072,11 @@ export default function App() {
             {__route.routePath === "samples/todo" && (
               <ActivatedRouteContext.Provider value={new ActivatedRoute(__route.params, __navigator)}>
                 <TodoSample key={__route.path} />
+              </ActivatedRouteContext.Provider>
+            )}
+            {__route.routePath === "install" && (
+              <ActivatedRouteContext.Provider value={new ActivatedRoute(__route.params, __navigator)}>
+                <Install key={__route.path} />
               </ActivatedRouteContext.Provider>
             )}
             {__route.routePath === "about" && (
@@ -9166,6 +9278,8 @@ const styles = StyleSheet.create({
   aboutLinkRow: {"flexDirection":"row","alignItems":"center","gap":12,"padding":12,"marginTop":8},
   aboutLinkLabel: {"flex":1},
   aboutFoot: {"color":"#5f6368","textAlign":"center","marginTop":24},
+  installSec: {"marginTop":24},
+  installCase: {"fontWeight":700,"marginTop":16},
   privacySec: {"marginTop":24},
   privacyFoot: {"color":"#5f6368","marginTop":24},
   dataPolicySec: {"marginTop":24},
