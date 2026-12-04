@@ -3,6 +3,7 @@
     "@rangular-framework/runtime": "file:./vendor/rangular-runtime",
     "@rangular-framework/ui": "file:./vendor/rangular-ui",
     "@react-native-async-storage/async-storage": "2.2.0",
+    "@react-native-masked-view/masked-view": "0.3.2",
     "expo": "~58.1.1",
     "expo-document-picker": "~58.0.5",
     "expo-haptics": "~58.0.8",

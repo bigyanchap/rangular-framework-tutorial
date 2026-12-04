@@ -1,5 +1,5 @@
 <section>
-  <appbar pin tone="tint" title="Todo list" back (back)="goBack()" actionIcon="plus" (action)="openAdd()"></appbar>
+  <appbar pin tone="tint" title="To do list" back (back)="goBack()" actionIcon="plus" (action)="openAdd()"></appbar>
   <section class="chips-row">
     <section class="chip" [class.chip-on]="filter === 'all'" (click)="pickFilter('all')">
       <p class="chip-text" [class.chip-text-on]="filter === 'all'">All · {{ totalCount }}</p>
