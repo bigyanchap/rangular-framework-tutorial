@@ -7848,11 +7848,12 @@ export function Install() {
         <RgText variant="bodyLarge">You can also open the my-first-app folder in an editor such as VS Code or Cursor to read the code. The code that describes the screens lives in the src folder.</RgText>
         <RgText variant="title" style={styles.installSec}>If the phone does not load the app</RgText>
         <RgText variant="bodyLarge">Expo Go can show the message "It is taking longer than it should". Work through these checks in order.</RgText>
-        <RgText variant="bodyLarge">1. Wait once, for a full three minutes. A first load is slow.</RgText>
-        <RgText variant="bodyLarge">2. Check that the phone and the computer are on the same Wi-Fi network. A phone on mobile data cannot reach the computer.</RgText>
-        <RgText variant="bodyLarge">3. Look at the address in the terminal, under the QR code. It must be an address on your Wi-Fi network, the address of your computer. If it shows a different network, connect the computer to the same Wi-Fi as the phone.</RgText>
-        <RgText variant="bodyLarge">4. Stop the app with Ctrl and C. Run npx expo start again. Scan the new QR code.</RgText>
-        <RgText variant="bodyLarge">5. If the app still does not load, restart Expo Go on the phone and scan again.</RgText>
+        <RgText variant="bodyLarge">1. Check the Wi-Fi name on the phone and on the computer. One router often broadcasts two networks, a 2.4 GHz one and a 5 GHz one, with names that differ only at the end, such as home_2.4 and home_5. The phone and the computer must be on the same one, or the phone cannot reach the computer. One broadcast can also keep its own devices apart, the way a guest network does. If both are already on the same broadcast and the app still does not load, move both to the other broadcast and try again.</RgText>
+        <RgText variant="bodyLarge">2. Wait once, for a full three minutes. A first load is slow.</RgText>
+        <RgText variant="bodyLarge">3. Check that the phone is on Wi-Fi. A phone on mobile data cannot reach the computer.</RgText>
+        <RgText variant="bodyLarge">4. Look at the address in the terminal, under the QR code. It must be an address on your Wi-Fi network, the address of your computer. If it shows a different network, connect the computer to the same Wi-Fi as the phone.</RgText>
+        <RgText variant="bodyLarge">5. Stop the app with Ctrl and C. Run npx expo start again. Scan the new QR code.</RgText>
+        <RgText variant="bodyLarge">6. If the app still does not load, restart Expo Go on the phone and scan again.</RgText>
       </RgSection>
     );
   } finally {
