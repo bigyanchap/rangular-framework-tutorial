@@ -7786,8 +7786,8 @@ export function Install() {
         <RgText variant="bodyLarge">1. Open a terminal. On a Mac, open the Terminal app. On Windows, open Windows Terminal or Command Prompt.</RgText>
         <RgText variant="bodyLarge">2. Check the Node version.</RgText>
         <RgCode>node -v</RgCode>
-        <RgText variant="bodyLarge">3. The version must be 22 or higher. Node 24 LTS is the best choice.</RgText>
-        <RgText variant="bodyLarge">4. If Node is missing or too old, download Node 24 LTS from nodejs.org and install it.</RgText>
+        <RgText variant="bodyLarge">3. The version must be 22 or higher. Node 26 LTS is the best choice.</RgText>
+        <RgText variant="bodyLarge">4. If Node is missing or too old, download Node 26 LTS from nodejs.org and install it.</RgText>
         <RgText variant="bodyLarge">5. Close the terminal and open it again. This step matters after a new Node install.</RgText>
         <RgText variant="bodyLarge">6. Check one more time.</RgText>
         <RgCode>node -v</RgCode>
