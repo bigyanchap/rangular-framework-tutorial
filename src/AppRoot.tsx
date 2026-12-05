@@ -7827,10 +7827,12 @@ export function Install() {
         <RgCode>cd C:\Projects</RgCode>
         <RgText variant="bodyLarge">2. Make the app.</RgText>
         <RgCode>rangular init my-first-app --app</RgCode>
-        <RgText variant="bodyLarge">3. The init step creates the app, installs its packages, and aligns them. Wait until it ends. It prints the maintainer note and the steps to run when it is done.</RgText>
-        <RgText variant="bodyLarge">4. Go into the app folder.</RgText>
+        <RgText variant="bodyLarge">3.</RgText>
+        <RgCode>npm install</RgCode>
+        <RgText variant="bodyLarge">4. The init step creates the app, installs its packages, and aligns them. Wait until it ends. It prints the maintainer note and the steps to run when it is done.</RgText>
+        <RgText variant="bodyLarge">5. Go into the app folder.</RgText>
         <RgCode>cd my-first-app</RgCode>
-        <RgText variant="bodyLarge">5. This step is not optional. The run command in the next step works only inside the app folder.</RgText>
+        <RgText variant="bodyLarge">6. This step is not optional. The run command in the next step works only inside the app folder.</RgText>
         <RgText variant="title" style={styles.installSec}>Step 5: Run the app on your phone</RgText>
         <RgText variant="bodyLarge">1. If you do not have Expo Go on your phone, install it now. It is free in the App Store and in the Play Store. Use the latest version.</RgText>
         <RgText variant="bodyLarge">2. Start the app.</RgText>
@@ -7838,9 +7840,11 @@ export function Install() {
         <RgText variant="bodyLarge">3. The terminal shows a QR code.</RgText>
         <RgText variant="bodyLarge">4. Scan the QR code with Expo Go. On an iPhone, the Camera app can scan it too.</RgText>
         <RgText variant="bodyLarge">5. Wait for the first load. The first load builds the app bundle and can take two or three minutes. This is normal.</RgText>
-        <RgText variant="bodyLarge">6. The welcome page opens on your phone. You are up and running.</RgText>
-        <RgText variant="bodyLarge">7. Tap Explore Examples to see the sample apps.</RgText>
-        <RgText variant="bodyLarge">8. To stop the app, press Ctrl and C together in the terminal.</RgText>
+        <RgText variant="bodyLarge">6. If the building of app in expo go fails, it could be because of the firewall in your computer. Press Ctrl and C to stop and then, try running it using:</RgText>
+        <RgCode>npx expo start --tunnel</RgCode>
+        <RgText variant="bodyLarge">7. If succeeded, the welcome page opens on your phone. You are up and running.</RgText>
+        <RgText variant="bodyLarge">8. Tap Explore Examples to see the sample apps.</RgText>
+        <RgText variant="bodyLarge">9. To stop the app, press Ctrl and C together in the terminal.</RgText>
         <RgText variant="bodyLarge">You can also open the my-first-app folder in an editor such as VS Code or Cursor to read the code. The code that describes the screens lives in the src folder.</RgText>
         <RgText variant="title" style={styles.installSec}>If the phone does not load the app</RgText>
         <RgText variant="bodyLarge">Expo Go can show the message "It is taking longer than it should". Work through these checks in order.</RgText>

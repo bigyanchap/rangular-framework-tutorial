@@ -52,10 +52,12 @@
   <code>cd C:\Projects</code>
   <p>2. Make the app.</p>
   <code>rangular init my-first-app --app</code>
-  <p>3. The init step creates the app, installs its packages, and aligns them. Wait until it ends. It prints the maintainer note and the steps to run when it is done.</p>
-  <p>4. Go into the app folder.</p>
+  <p>3.</p>
+  <code>npm install</code>
+  <p>4. The init step creates the app, installs its packages, and aligns them. Wait until it ends. It prints the maintainer note and the steps to run when it is done.</p>
+  <p>5. Go into the app folder.</p>
   <code>cd my-first-app</code>
-  <p>5. This step is not optional. The run command in the next step works only inside the app folder.</p>
+  <p>6. This step is not optional. The run command in the next step works only inside the app folder.</p>
   <h3 class="sec">Step 5: Run the app on your phone</h3>
   <p>1. If you do not have Expo Go on your phone, install it now. It is free in the App Store and in the Play Store. Use the latest version.</p>
   <p>2. Start the app.</p>
@@ -63,9 +65,11 @@
   <p>3. The terminal shows a QR code.</p>
   <p>4. Scan the QR code with Expo Go. On an iPhone, the Camera app can scan it too.</p>
   <p>5. Wait for the first load. The first load builds the app bundle and can take two or three minutes. This is normal.</p>
-  <p>6. The welcome page opens on your phone. You are up and running.</p>
-  <p>7. Tap Explore Examples to see the sample apps.</p>
-  <p>8. To stop the app, press Ctrl and C together in the terminal.</p>
+  <p>6. If the building of app in expo go fails, it could be because of the firewall in your computer. Press Ctrl and C to stop and then, try running it using:</p>
+  <code>npx expo start --tunnel</code>
+  <p>7. If succeeded, the welcome page opens on your phone. You are up and running.</p>
+  <p>8. Tap Explore Examples to see the sample apps.</p>
+  <p>9. To stop the app, press Ctrl and C together in the terminal.</p>
   <p>You can also open the my-first-app folder in an editor such as VS Code or Cursor to read the code. The code that describes the screens lives in the src folder.</p>
   <h3 class="sec">If the phone does not load the app</h3>
   <p>Expo Go can show the message "It is taking longer than it should". Work through these checks in order.</p>
